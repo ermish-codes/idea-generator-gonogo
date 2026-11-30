@@ -7,3 +7,6 @@ node_modules/
 dist/
 .pytest_cache/
 traces/*.jsonl
+.coverage
+htmlcov/
+coverage.xml
