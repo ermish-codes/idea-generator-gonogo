@@ -684,12 +684,13 @@ def test_what_would_make_go_skips_borderline_candidates() -> None:
     cfg = default_config_for_goal("portfolio")
 
     # Base score = (52.5 + 30 + 45 + 95 + 35 + 90) / 5 = 69.5 (PIVOT).
-    # Raising competition by +0.5 -> 2.5 gives score 71.0 which is BORDERLINE GO,
-    # so what_would_make_go must skip +0.5 and only return +1.0 (3.0, STABLE GO).
+    # Raising competition to 2.5 (score 71.0) and 3.0 (score 72.5) are both BORDERLINE
+    # (demand_pain - 1.0 flips both to PIVOT), so what_would_make_go skips them and
+    # returns 3.5 (score 74.0, STABLE GO).
     wwmg = what_would_make_go("idea_skip", 1, "run_s", profile, dim_scores, gates, cfg)
     comp_items = [item for item in wwmg if "competition" in item.change]
     assert len(comp_items) == 1
-    assert "to 3.0" in comp_items[0].change
+    assert "to 3.5" in comp_items[0].change
 
 
 def test_compute_verdict_forced_gate_and_validation_errors() -> None:
@@ -711,6 +712,91 @@ def test_compute_verdict_forced_gate_and_validation_errors() -> None:
     dup_scores = dim_scores[:-1] + [dim_scores[0].model_copy()]
     with pytest.raises(ValueError, match="Duplicate dimension"):
         compute_verdict("idea_dup", 1, "run_dup", profile, dup_scores, _passing_gates(), cfg)
+
+
+def test_additional_coverage_paths(monkeypatch: pytest.MonkeyPatch) -> None:
+    import importlib
+    from types import SimpleNamespace
+
+    import services.verdict.src.main as main_mod
+    import services.verdict.src.verdict_engine as ve_mod
+
+    # Cover sys.path insertion in both verdict_engine.py and main.py
+    orig_sys_path = list(sys.path)
+    try:
+        sys.path = [p for p in sys.path if p != str(ve_mod._REPO_ROOT)]
+        importlib.reload(ve_mod)
+        importlib.reload(main_mod)
+    finally:
+        sys.path = orig_sys_path
+
+    # Cover _load_config_yaml fallback when file missing or non-dict YAML
+    monkeypatch.setattr(Path, "is_file", lambda self: False)
+    w_miss, t_miss, v_miss = ve_mod._load_config_yaml()
+    assert w_miss["startup"]["demand_pain"] == 25.0
+    assert t_miss["T_go"] == 70.0
+    assert v_miss["engine_version"] == "m11@v1"
+
+    monkeypatch.setattr(Path, "is_file", lambda self: True)
+    monkeypatch.setattr(Path, "read_text", lambda self, encoding="utf-8": "- just a list\n")
+    w_bad, _, _ = ve_mod._load_config_yaml()
+    assert w_bad["portfolio"]["feasibility"] == 25.0
+    monkeypatch.undo()
+
+    # Cover decide_verdict(..., run_sens=False)
+    scores = {d: 4.0 for d in DIMENSIONS}
+    cfg = default_config_for_goal("portfolio")
+    v_label, _, stab, sens = decide_verdict(80.0, scores, 0.9, cfg, run_sens=False)
+    assert v_label == "GO"
+    assert stab == "STABLE"
+    assert sens["runs"] == 0
+
+    # Cover _validate_dim_scores missing dimension branch
+    fake_dims = [SimpleNamespace(dimension=d, score=3.0, confidence=0.8) for d in DIMENSIONS[:-1]]
+    fake_dims.append(SimpleNamespace(dimension="bogus_dim", score=3.0, confidence=0.8))
+    with pytest.raises(ValueError, match="Missing dimension"):
+        ve_mod._validate_dim_scores(fake_dims)  # type: ignore[arg-type]
+
+    # Cover apply_whatif with delta on differentiation and missing dimension in new_dim_scores
+    profile = _make_profile("portfolio")
+    dim_scores = _make_dim_scores()
+    gates = _passing_gates(diff_score=2.0)
+    orig = compute_verdict("idea_cov", 1, "run_cov", profile, dim_scores, gates, cfg)
+    updated = apply_whatif(
+        orig,
+        {"dimension": "differentiation", "delta": 1.5},
+        profile,
+        dim_scores,
+        gates,
+        cfg,
+    )
+    assert updated.version == 2
+    assert any(s.dimension == "differentiation" and s.score == 4.5 for s in updated.scores)
+
+    with pytest.raises(ValueError, match="not found in new_dim_scores"):
+        apply_whatif(orig, {"dimension": "competition", "delta": 0.5}, profile, dim_scores[:-1], gates, cfg)
+
+    # Cover EngineConfigModel.to_dataclass() via POST /verdict with explicit config
+    test_client = TestClient(main_mod.app)
+    payload = {
+        "idea_id": "idea_cfg",
+        "version": 1,
+        "run_id": "run_cfg",
+        "profile": profile.model_dump(mode="json"),
+        "dimension_scores": [d.model_dump(mode="json") for d in dim_scores],
+        "gates": gates.__dict__,
+        "config": {
+            "weights": cfg.weights,
+            "T_go": 70.0,
+            "T_no": 50.0,
+            "floor": 1.5,
+            "profile_weights_version": "w2",
+            "rubric_version": "r5",
+            "engine_version": "m11@v1",
+        },
+    }
+    resp = test_client.post("/verdict", json=payload)
+    assert resp.status_code == 200
 
 
 def test_apply_whatif_error_cases() -> None:
