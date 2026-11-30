@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #090814;
+  --bg-surface: #121024;
+  --bg-elevated: #191632;
+  --bg-hover: #221e42;
+  --border-subtle: #2b274d;
+  --border-strong: #3f3970;
+  --text-primary: #f1f0fb;
+  --text-secondary: #a5a1c2;
+  --text-muted: #6e6a8f;
+  --accent: #7c3aed;
+  --accent-hover: #6d28d9;
+  --accent-blue: #3b82f6;
+  --verdict-go: #10b981;
+  --verdict-pivot: #f59e0b;
+  --verdict-nogo: #ef4444;
+  --verdict-insufficient: #6366f1;
+  --score-good: #10b981;
+  --score-mid: #f59e0b;
+  --score-low: #ef4444;
+}
+html, body, #root { height: 100%; }
+body {
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+}
+/* Tabular numbers — MUST apply everywhere a number is shown */
+.tabular-nums, .score, .dimension-score, .overall-score, .confidence-value, .timestamp {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+/* Card style with subtle top-edge tint, NO heavy neon */
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;               /* rounded-lg */
+  padding: 1.5rem;                     /* p-6 */
+  position: relative;
+}
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 60%;
+  background: radial-gradient(ellipse at top, rgba(124, 58, 237, 0.08), transparent 60%);
+  border-top-left-radius: 0.5rem;
+  border-top-right-radius: 0.5rem;
+  pointer-events: none;
+}
+/* Buttons: flat with subtle border, NO glow */
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+.btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.pill-go {
+  background: color-mix(in srgb, var(--verdict-go) 15%, transparent);
+  color: var(--verdict-go);
+  border: 1px solid color-mix(in srgb, var(--verdict-go) 30%, transparent);
+}
+.pill-pivot {
+  background: color-mix(in srgb, var(--verdict-pivot) 15%, transparent);
+  color: var(--verdict-pivot);
+  border: 1px solid color-mix(in srgb, var(--verdict-pivot) 30%, transparent);
+}
+.pill-nogo {
+  background: color-mix(in srgb, var(--verdict-nogo) 15%, transparent);
+  color: var(--verdict-nogo);
+  border: 1px solid color-mix(in srgb, var(--verdict-nogo) 30%, transparent);
+}
+.pill-insufficient {
+  background: color-mix(in srgb, var(--verdict-insufficient) 15%, transparent);
+  color: var(--verdict-insufficient);
+  border: 1px solid color-mix(in srgb, var(--verdict-insufficient) 30%, transparent);
+}
+.gate-pass {
+  background: color-mix(in srgb, var(--verdict-go) 15%, transparent);
+  color: var(--verdict-go);
+  border: 1px solid color-mix(in srgb, var(--verdict-go) 30%, transparent);
+}
+.gate-fail {
+  background: color-mix(in srgb, var(--verdict-nogo) 15%, transparent);
+  color: var(--verdict-nogo);
+  border: 1px solid color-mix(in srgb, var(--verdict-nogo) 30%, transparent);
+}
