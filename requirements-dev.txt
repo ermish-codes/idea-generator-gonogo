@@ -1,5 +1,7 @@
-﻿ruff
+ruff
 mypy
 pytest
 pytest-asyncio
+pytest-cov
 httpx
+fakeredis
