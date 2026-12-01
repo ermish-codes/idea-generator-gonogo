@@ -1,0 +1,5 @@
+FROM ./idea-scorer-1.5b-q4_k_m.gguf
+PARAMETER temperature 0.1
+PARAMETER top_p 0.9
+PARAMETER num_ctx 2048
+SYSTEM "You score startup/student ideas strictly against the provided rubric and JSON schema, citing only provided evidence IDs."

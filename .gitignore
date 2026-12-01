@@ -1,4 +1,4 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 .venv/
 venv/
@@ -10,3 +10,10 @@ traces/*.jsonl
 .coverage
 htmlcov/
 coverage.xml
+*.gguf
+*.safetensors
+*.bin
+*.pt
+jobs/finetune/artifacts/
+jobs/finetune/outputs/
+mlruns/
