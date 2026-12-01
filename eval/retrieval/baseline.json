@@ -1,0 +1,17 @@
+{
+  "corpus_cards": 1532,
+  "corpus_chunks": 1810,
+  "queries": 25,
+  "vector": {
+    "recall_at_5": 0.64,
+    "mrr_at_5": 0.5067
+  },
+  "keyword": {
+    "recall_at_5": 0.96,
+    "mrr_at_5": 0.8933
+  },
+  "hybrid": {
+    "recall_at_5": 0.96,
+    "mrr_at_5": 0.8933
+  }
+}
