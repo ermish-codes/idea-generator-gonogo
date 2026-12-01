@@ -1,0 +1,92 @@
+dimension: demand_pain
+version: 3
+rubric_version: demand_pain@v3
+scale: 0-5 # higher is better for the student (stronger validated pain/demand)
+anchors:
+  5: "Five or more independent sources across 2+ platforms show the same recurring, urgent problem with measurable growth in the last 6 months and clear willingness to adopt or pay."
+  4: "Four or more independent sources across 2+ platforms report the pain consistently, with moderate recent growth or active workarounds."
+  3: "Two or three independent sources show a real problem, though growth is flat or concentrated on a single platform."
+  2: "Two weak or indirect mentions of inconvenience with minimal urgency and no clear workaround cost."
+  1: "A single weak, isolated, or outdated mention (>12 months old) with no corroboration."
+  0: "No evidence of user pain or demand in the retrieved sources."
+features:
+  - n_sources
+  - n_platforms
+  - complaint_count
+  - trend_growth
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
+examples:
+  - level: 5
+    input: >
+      IDEA: Automated CI flake triager for pytest and Playwright suites.
+      EVIDENCE:
+      [card_hn01#c0] (hackernews, 2026-09): "Teams waste 4+ hours/week rerunning flaky Playwright tests in GitHub Actions."
+      [card_gh02#c1] (github, 2026-10): "1,400+ stars and 90 open issues asking for automatic root-cause grouping of flaky CI runs."
+      [card_rd03#c0] (reddit, 2026-10): "r/devops thread with 180 upvotes complaining about silent CI flakiness blocking deploys."
+      [card_hn04#c0] (hackernews, 2026-11): "Ask HN: How do you stop paying for CI minutes wasted on flaky tests?"
+      [card_gh05#c0] (github, 2026-11): "Multiple plugins exist but lack trace-level clustering; trend_growth=+0.42."
+    expected:
+      score: 5.0
+      confidence: 0.92
+      evidence_ids: ["card_hn01#c0", "card_gh02#c1", "card_rd03#c0", "card_hn04#c0", "card_gh05#c0"]
+      reason: "Five independent sources across HN, GitHub, and Reddit show recurring CI flake pain with +42% trend growth."
+  - level: 4
+    input: >
+      IDEA: Local-first SQLite schema diff & migration assistant for indie apps.
+      EVIDENCE:
+      [card_hn11#c0] (hackernews, 2026-08): "Migrating Litestream/SQLite schemas in production still trips up small teams."
+      [card_gh12#c0] (github, 2026-09): "Issue thread with 65 comments requesting safe zero-downtime SQLite table rebuilds."
+      [card_rd13#c0] (reddit, 2026-10): "r/selfhosted users ask for safer SQLite migration previews before upgrades."
+      [card_hn14#c1] (hackernews, 2026-10): "Developers write custom Python scripts to diff local SQLite files."
+    expected:
+      score: 4.0
+      confidence: 0.84
+      evidence_ids: ["card_hn11#c0", "card_gh12#c0", "card_rd13#c0", "card_hn14#c1"]
+      reason: "Four independent sources across 3 platforms confirm recurring pain and manual workarounds."
+  - level: 3
+    input: >
+      IDEA: Academic citation formatter for LaTeX Beamer slides.
+      EVIDENCE:
+      [card_gh21#c0] (github, 2026-06): "Tool repo has 120 stars and 8 issues asking for cleaner BibTeX footnote sizing."
+      [card_rd22#c0] (reddit, 2026-07): "r/LaTeX post asking how to auto-fit citations inside Beamer columns."
+      [card_hn23#c0] (hackernews, 2026-05): "Brief comment noting Beamer citation clutter."
+    expected:
+      score: 3.0
+      confidence: 0.72
+      evidence_ids: ["card_gh21#c0", "card_rd22#c0", "card_hn23#c0"]
+      reason: "Three sources confirm a real niche annoyance, though overall demand volume and growth are modest."
+  - level: 2
+    input: >
+      IDEA: Custom browser theme switcher synced with Spotify mood.
+      EVIDENCE:
+      [card_rd31#c0] (reddit, 2026-04): "One casual post saying it would be neat if Chrome changed colors with music."
+      [card_gh32#c0] (github, 2025-11): "Weekend toy repo with 14 stars and no recent activity."
+    expected:
+      score: 2.0
+      confidence: 0.58
+      evidence_ids: ["card_rd31#c0", "card_gh32#c0"]
+      reason: "Only two mild nice-to-have mentions with no urgent problem or active workaround cost."
+  - level: 1
+    input: >
+      IDEA: Bluetooth smart-coaster hydration reminder for programmers.
+      EVIDENCE:
+      [card_hn41#c0] (hackernews, 2024-09): "Single offhand comment from 2 years ago mentioning forgetting to drink water."
+    expected:
+      score: 1.0
+      confidence: 0.45
+      evidence_ids: ["card_hn41#c0"]
+      reason: "Single old, weak mention without corroboration across sources."
+  - level: 0
+    input: >
+      IDEA: Quantum-blockchain cat collar translator.
+      EVIDENCE:
+      [card_rd51#c0] (reddit, 2026-01): "Unrelated discussion on pet GPS trackers; zero mention of translation pain."
+    expected:
+      score: 0.0
+      confidence: 0.65
+      evidence_ids: ["card_rd51#c0"]
+      reason: "Retrieved evidence shows no user pain or demand for this concept."
