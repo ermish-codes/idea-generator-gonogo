@@ -44,3 +44,16 @@ services:
     command: >
       sh -c "alembic -c services/gateway/alembic.ini upgrade head &&
       uvicorn services.gateway.src.main:app --host 0.0.0.0 --port 8000"
+
+  validators:
+    build:
+      context: .
+      dockerfile: services/validators/Dockerfile
+    ports:
+      - "8009:8009"
+    env_file:
+      - .env
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

@@ -1,0 +1,18 @@
+dimension: competition
+version: 3
+scale: 0-5
+description: "Market room to enter. Higher score means FEWER direct competitors and more room for a new student-built product."
+anchors:
+  0: "Dominated by 5+ entrenched, well-funded direct competitors with zero unmet niche."
+  1: "Multiple strong direct competitors (3-4) solving the exact same workflow with high switching costs."
+  2: "Two or three direct competitors exist; differentiation is possible only in narrow sub-cases."
+  3: "One or two direct competitors or several indirect tools, leaving clear room for a focused entry."
+  4: "No direct competitor in the exact student/niche segment; only indirect workarounds exist."
+  5: "Blue-ocean niche with zero direct competitors and weak/manual workarounds only."
+features: [n_sources, n_platforms, n_quotes, n_direct_competitors, n_indirect_competitors]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "4 well-funded SaaS tools doing exact same automated grading"
+    expected: {score: 1, evidence_ids: ["card_g2_1#c0", "card_hn_2#c1"]}
+  - input: "Only manual spreadsheets and generic scripts mentioned across 3 sources"
+    expected: {score: 4, evidence_ids: ["card_rd_1#c0", "card_gh_2#c0", "card_hn_3#c1"]}

@@ -1,0 +1,18 @@
+dimension: differentiation
+version: 3
+scale: 0-5
+description: "How clearly the proposed solution addresses unmet gaps compared to existing alternatives. Higher score means stronger differentiation."
+anchors:
+  0: "Exact clone of existing products with no stated differentiator."
+  1: "Cosmetic or minor UI difference only; core workflow is identical to incumbents."
+  2: "One small feature gap identified, but incumbents could replicate trivially."
+  3: "Clear, evidence-backed feature or workflow gap (2+ complaints about missing capability)."
+  4: "Strong architectural or workflow differentiator addressing recurring user complaints across 2+ platforms."
+  5: "Unique 10x wedge (e.g. offline-first, privacy-preserving, zero-config) directly validated by 4+ gap quotes."
+features: [n_sources, n_platforms, n_quotes, gap_count]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "Users on HN and GitHub wish existing tools worked offline without cloud lock-in"
+    expected: {score: 4, evidence_ids: ["card_hn_1#c0", "card_gh_2#c1"]}
+  - input: "Identical feature list to existing Chrome extension"
+    expected: {score: 1, evidence_ids: ["card_ph_1#c0"]}
