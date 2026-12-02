@@ -1,0 +1,18 @@
+dimension: risk
+version: 3
+scale: 0-5
+description: "Safety, legal, privacy, and platform-policy risk profile. Higher score means LOWER risk for the student."
+anchors:
+  0: "Clear legal, copyright, privacy (GDPR/FERPA), or severe safety blocker."
+  1: "High probability of ToS violation, scraping ban, or sensitive PII liability."
+  2: "Moderate compliance or platform-dependency risk requiring legal review or API approval."
+  3: "Manageable technical/operational risks with standard mitigations (auth, rate limits)."
+  4: "Minimal legal or safety exposure; no sensitive PII or restricted platform scraping."
+  5: "Zero legal, privacy, or safety concerns (e.g. local/offline or open-data tooling)."
+features: [n_sources, n_platforms, n_quotes, has_legal_mention, has_safety_mention]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "Evidence warns of GDPR and university FERPA violations for storing student video"
+    expected: {score: 1, evidence_ids: ["card_hn_1#c0"]}
+  - input: "Local CLI tool processing user's own markdown files with no network calls"
+    expected: {score: 5, evidence_ids: ["card_gh_1#c0"]}

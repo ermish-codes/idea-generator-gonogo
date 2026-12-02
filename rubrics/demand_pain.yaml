@@ -1,0 +1,18 @@
+dimension: demand_pain
+version: 3
+scale: 0-5
+description: "How strongly and repeatedly real users show the problem this idea solves. Higher score means stronger, more frequent demand pain."
+anchors:
+  0: "No evidence of the problem in any source."
+  1: "A single weak or old mention (<3 months) of the problem, single platform."
+  2: "Two mentions of the problem, no growth signal, or mentions on a single platform."
+  3: "Two or three independent sources show the problem on 2 platforms, no clear growth."
+  4: "Four independent sources on 2+ platforms show the problem, or three with growth in last 6 months."
+  5: "Five or more independent sources on 2+ platforms show the same recurring problem, with growth in last 6 months."
+features: [n_sources, n_platforms, n_quotes, complaint_count, trend_growth]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "3 HN threads complaining about slow export, no GitHub issues, no growth"
+    expected: {score: 3, evidence_ids: ["card_hn_x#c1", "card_hn_y#c0", "card_hn_z#c2"]}
+  - input: "5 HN + 3 GitHub issues, 40% growth in 6 months"
+    expected: {score: 5, evidence_ids: ["card_hn_a#c0", "card_hn_b#c1", "card_gh_c#c0", "card_gh_d#c0", "card_hn_e#c0"]}

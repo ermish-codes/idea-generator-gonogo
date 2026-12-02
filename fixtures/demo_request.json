@@ -1,0 +1,39 @@
+{
+  "idea_text": "An offline-first CLI and VS Code extension that grades student Python and C++ lab submissions against deterministic unit tests and rubrics.",
+  "profile": {
+    "user_id": "stu_demo_1",
+    "skills": ["python", "fastapi", "pytest"],
+    "hours_per_week": 15,
+    "weeks_available": 12,
+    "team_size": 2,
+    "compute": "laptop",
+    "goal": "portfolio",
+    "interests": ["devtools", "edtech"]
+  },
+  "evidence": [
+    {
+      "evidence_id": "card_hn_101#c0",
+      "card_id": "card_hn_101",
+      "quote": "Our TA team spends 10 hours a week manually running student Python scripts because the LMS grader is painfully slow.",
+      "source": "hackernews",
+      "url": "https://news.ycombinator.com/item?id=401001",
+      "retrieved_at": "2026-11-28"
+    },
+    {
+      "evidence_id": "card_gh_202#c1",
+      "card_id": "card_gh_202",
+      "quote": "We need an offline rubric grader with zero cloud lock-in and no GDPR student data uploads.",
+      "source": "github",
+      "url": "https://github.com/example/autograder/issues/42",
+      "retrieved_at": "2026-11-27"
+    },
+    {
+      "evidence_id": "card_rd_303#c0",
+      "card_id": "card_rd_303",
+      "quote": "Existing autograders are frustrating to configure for small CS lab sections and lack VS Code integration.",
+      "source": "reddit",
+      "url": "https://reddit.com/r/csMajors/comments/demo303",
+      "retrieved_at": "2026-11-26"
+    }
+  ]
+}
