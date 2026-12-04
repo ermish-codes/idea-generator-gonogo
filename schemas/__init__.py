@@ -5,6 +5,7 @@ from .niche import IngestionRun, Niche, NicheGap, NicheStats, TrendLabel
 from .profile import StudentProfile
 from .trace import TraceRecord
 from .verdict import GateResult, Stability, Verdict, VerdictLabel
+from .labeled_idea import LabeledIdea
 
 __all__ = [
     "Dimension",
@@ -13,6 +14,7 @@ __all__ = [
     "GateResult",
     "IdeaCard",
     "IngestionRun",
+    "LabeledIdea",
     "Niche",
     "NicheGap",
     "NicheStats",

@@ -10,6 +10,7 @@ traces/*.jsonl
 .coverage
 htmlcov/
 coverage.xml
+
 *.gguf
 *.safetensors
 *.bin
@@ -17,3 +18,10 @@ coverage.xml
 jobs/finetune/artifacts/
 jobs/finetune/outputs/
 mlruns/
+
+services/ui/.vite/
+services/ui/dist/
+
+traces/
+eval/results/*.json
+!eval/results/.gitkeep

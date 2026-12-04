@@ -1,5 +1,6 @@
 dimension: demand_pain
 version: 3
+
 rubric_version: demand_pain@v3
 scale: 0-5 # higher is better for the student (stronger validated pain/demand)
 anchors:

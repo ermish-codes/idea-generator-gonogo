@@ -1,4 +1,5 @@
 dimension: competition
+
 version: 1
 rubric_version: competition@v1
 scale: 0-5 # higher is better for the student (less crowded / weaker competition -> more room to enter)
@@ -87,3 +88,4 @@ examples:
       confidence: 0.95
       evidence_ids: ["card_gh71#c0", "card_hn72#c0"]
       reason: "Completely commoditized market dominated by free, ubiquitous incumbents."
+

@@ -1,0 +1,43 @@
+{
+    "claims": [
+        {
+            "text": "Users find export extremely slow and painful",
+            "evidence_ids": [
+                "card_hn_101#c0",
+                "card_gh_202#c1"
+            ]
+        },
+        {
+            "text": "The product already has 1 million paying users",
+            "evidence_ids": [
+                "card_fake_999#c0"
+            ]
+        }
+    ],
+    "evidence_pool": [
+        {
+            "evidence_id": "card_hn_101#c0",
+            "card_id": "card_hn_101",
+            "quote": "Export is so slow I want to scream. Takes 30 minutes to export a 100MB CSV.",
+            "source": "hackernews",
+            "url": "https://news.ycombinator.com/item?id=101",
+            "retrieved_at": "2026-11-10"
+        },
+        {
+            "evidence_id": "card_gh_202#c1",
+            "card_id": "card_gh_202",
+            "quote": "The export function is painfully slow and times out for large datasets.",
+            "source": "github",
+            "url": "https://github.com/example/repo/issues/202",
+            "retrieved_at": "2026-11-10"
+        },
+        {
+            "evidence_id": "card_rd_303#c0",
+            "card_id": "card_rd_303",
+            "quote": "I wish there was a way to speed up exports. Currently unusable for our team.",
+            "source": "reddit",
+            "url": "https://reddit.com/r/data/comments/303",
+            "retrieved_at": "2026-11-10"
+        }
+    ]
+}

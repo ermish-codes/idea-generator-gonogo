@@ -1,10 +1,29 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-NAMESPACE="${NAMESPACE:-idea-validator}"
-echo "[eval] Running Kubernetes eval-job in namespace ${NAMESPACE}..."
-kubectl -n "${NAMESPACE}" delete job eval-job --ignore-not-found=true
+JOB_NAME="${1:-eval-job}"
+NAMESPACE="${2:-idea-validator}"
+
+echo "[eval] Applying Kubernetes evaluation manifest..."
 kubectl apply -f k8s/05-jobs-cronjobs.yaml
-kubectl -n "${NAMESPACE}" wait --for=condition=complete job/eval-job --timeout=300s
-kubectl -n "${NAMESPACE}" logs job/eval-job
-echo "[eval] Evaluation job passed."
+
+echo "[eval] Waiting for job/$JOB_NAME in namespace $NAMESPACE..."
+
+kubectl -n "$NAMESPACE" wait \
+  --for=condition=complete \
+  "job/$JOB_NAME" \
+  --timeout=900s || {
+    echo "EVAL FAILED OR TIMED OUT"
+    kubectl -n "$NAMESPACE" logs "job/$JOB_NAME" --tail=200
+    exit 1
+  }
+
+LOGS=$(kubectl -n "$NAMESPACE" logs "job/$JOB_NAME" --tail=100)
+echo "$LOGS"
+
+if echo "$LOGS" | grep -q "REGRESSION DETECTED"; then
+  echo "NIGHTLY EVAL: REGRESSION — blocking promotion"
+  exit 1
+fi
+
+echo "NIGHTLY EVAL: PASS"
