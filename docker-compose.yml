@@ -1,27 +1,126 @@
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:16.6-alpine
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: ideavalidator
     ports:
       - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d ideavalidator"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
   redis:
-    image: redis:7-alpine
+    image: redis:7.4-alpine
     ports:
       - "6379:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
       timeout: 3s
-      retries: 5
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.2
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/readyz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  tools:
+    build:
+      context: .
+      dockerfile: services/tools/Dockerfile
+    ports:
+      - "8005:8005"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      ALLOWLIST_PATH: /app/config/allowlist.yaml
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  scouts:
+    build:
+      context: .
+      dockerfile: services/scouts/Dockerfile
+    ports:
+      - "8004:8004"
+    environment:
+      TOOLS_URL: http://tools:8005
+    depends_on:
+      - tools
+
+  kb:
+    build:
+      context: .
+      dockerfile: services/kb/Dockerfile
+    ports:
+      - "8006:8006"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: idea_cards
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    command: >
+      sh -c "alembic -c services/kb/alembic.ini upgrade head &&
+      uvicorn services.kb.src.main:app --host 0.0.0.0 --port 8006"
+
+  analyst:
+    build:
+      context: .
+      dockerfile: services/analyst/Dockerfile
+    ports:
+      - "8007:8007"
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator
+      KB_URL: http://kb:8006
+    depends_on:
+      postgres:
+        condition: service_healthy
+      kb:
+        condition: service_started
+
+  scorer:
+    build:
+      context: .
+      dockerfile: services/scorer/Dockerfile
+    ports:
+      - "8010:8010"
+    environment:
+      SCORER_BACKEND: ${SCORER_BACKEND:-ollama}
+      SCORER_MODEL_NAME: ${SCORER_MODEL_NAME:-idea-scorer-1.5b}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-idea-scorer-1.5b}
+      HOSTED_LLM_BASE_URL: ${HOSTED_LLM_BASE_URL:-https://api.groq.com/openai/v1}
+      HOSTED_LLM_MODEL: ${HOSTED_LLM_MODEL:-llama-3.1-8b-instant}
+      HOSTED_LLM_API_KEY: ${HOSTED_LLM_API_KEY:-}
+      RUBRICS_DIR: /app/rubrics
+
+  verdict:
+    build:
+      context: .
+      dockerfile: services/verdict/Dockerfile
+    ports:
+      - "8011:8011"
+    environment:
+      VERDICT_CONFIG_PATH: /app/config/verdict_config.yaml
 
   gateway:
     build:
@@ -34,6 +133,11 @@ services:
       REDIS_URL: redis://redis:6379/0
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       CORS_ALLOW_ALL: "true"
+      VERDICT_URL: http://verdict:8011
+      KB_URL: http://kb:8006
+      ANALYST_URL: http://analyst:8007
+      SCORER_URL: http://scorer:8010
+      TOOLS_URL: http://tools:8005
     volumes:
       - ./services/gateway/migrations:/app/services/gateway/migrations
     depends_on:
@@ -41,6 +145,34 @@ services:
         condition: service_healthy
       redis:
         condition: service_healthy
+      verdict:
+        condition: service_started
     command: >
       sh -c "alembic -c services/gateway/alembic.ini upgrade head &&
       uvicorn services.gateway.src.main:app --host 0.0.0.0 --port 8000"
+
+  ui:
+    build:
+      context: ./services/ui
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - gateway
+
+  ingestion-seed:
+    build:
+      context: .
+      dockerfile: jobs/ingestion/Dockerfile
+    profiles: ["seed"]
+    environment:
+      KB_SERVICE_URL: http://kb:8006
+      SCOUTS_SERVICE_URL: http://scouts:8004
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator
+    depends_on:
+      - kb
+    command: ["python", "-m", "jobs.ingestion.ingest", "--mode", "snapshot", "--kb-url", "http://kb:8006"]
+
+volumes:
+  pg_data:
+  qdrant_data:

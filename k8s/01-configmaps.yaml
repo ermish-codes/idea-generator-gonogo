@@ -1,0 +1,115 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: idea-validator
+data:
+  DATABASE_URL: "postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator"
+  REDIS_URL: "redis://redis:6379/0"
+  QDRANT_URL: "http://qdrant:6333"
+  QDRANT_COLLECTION: "idea_cards"
+  TOOLS_URL: "http://tools:8005"
+  SCOUTS_URL: "http://scouts:8004"
+  SCOUTS_SERVICE_URL: "http://scouts:8004"
+  KB_URL: "http://kb:8006"
+  KB_SERVICE_URL: "http://kb:8006"
+  ANALYST_URL: "http://analyst:8007"
+  SCORER_URL: "http://scorer:8010"
+  VERDICT_URL: "http://verdict:8011"
+  SCORER_BACKEND: "ollama"
+  SCORER_MODEL_NAME: "idea-scorer-1.5b"
+  OLLAMA_BASE_URL: "http://host.docker.internal:11434"
+  OLLAMA_MODEL: "idea-scorer-1.5b"
+  HOSTED_LLM_BASE_URL: "https://api.groq.com/openai/v1"
+  HOSTED_LLM_MODEL: "llama-3.1-8b-instant"
+  ALLOWLIST_PATH: "/app/config/allowlist.yaml"
+  VERDICT_CONFIG_PATH: "/app/config/verdict_config.yaml"
+  RUBRICS_DIR: "/app/rubrics"
+  API_BASE_URL: "/api"
+  CORS_ALLOW_ALL: "false"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: verdict-config
+  namespace: idea-validator
+data:
+  verdict_config.yaml: |
+    engine_version: "m11@v1"
+    rubric_version: "r5"
+    profile_weights_version: "w2"
+    thresholds:
+      T_go: 70
+      T_no: 50
+      floor: 1.5
+    weights:
+      startup:
+        demand_pain: 25
+        competition: 20
+        differentiation: 20
+        feasibility: 15
+        risk: 15
+        learning: 5
+      portfolio:
+        demand_pain: 15
+        competition: 15
+        differentiation: 15
+        feasibility: 25
+        risk: 10
+        learning: 20
+      course_project:
+        demand_pain: 10
+        competition: 10
+        differentiation: 15
+        feasibility: 35
+        risk: 10
+        learning: 20
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: allowlist-config
+  namespace: idea-validator
+data:
+  allowlist.yaml: |
+    user_agent: "idea-validator-tool-layer/1.0 (+https://github.com/ermish-codes/idea-generator-gonogo)"
+    cache_ttl_seconds: 3600
+    robots_ttl_seconds: 86400
+    request_timeout_seconds: 15
+    allowed_domains:
+      hacker-news.firebaseio.com:
+        requests_per_minute: 120
+        respect_robots: false
+      hn.algolia.com:
+        requests_per_minute: 60
+        respect_robots: true
+      news.ycombinator.com:
+        requests_per_minute: 20
+        respect_robots: true
+      api.github.com:
+        requests_per_minute: 60
+        respect_robots: true
+      raw.githubusercontent.com:
+        requests_per_minute: 60
+        respect_robots: true
+      www.reddit.com:
+        requests_per_minute: 30
+        respect_robots: true
+      oauth.reddit.com:
+        requests_per_minute: 60
+        respect_robots: false
+      api.producthunt.com:
+        requests_per_minute: 30
+        respect_robots: false
+      www.ycombinator.com:
+        requests_per_minute: 20
+        respect_robots: true
+      api.ycombinator.com:
+        requests_per_minute: 30
+        respect_robots: true
+      dev.to:
+        requests_per_minute: 60
+        respect_robots: true
+      api.stackexchange.com:
+        requests_per_minute: 60
+        respect_robots: false
