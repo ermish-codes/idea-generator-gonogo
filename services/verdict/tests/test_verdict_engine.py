@@ -709,7 +709,7 @@ def test_compute_verdict_forced_gate_and_validation_errors() -> None:
         compute_verdict("idea_5", 1, "run_5", profile, dim_scores[:-1], _passing_gates(), cfg)
 
     # Duplicate dimension with count == 6
-    dup_scores = dim_scores[:-1] + [dim_scores[0].model_copy()]
+    dup_scores = [*dim_scores[:-1], dim_scores[0].model_copy()]
     with pytest.raises(ValueError, match="Duplicate dimension"):
         compute_verdict("idea_dup", 1, "run_dup", profile, dup_scores, _passing_gates(), cfg)
 
