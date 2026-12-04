@@ -14,7 +14,8 @@ from typing import Any
 import yaml  # type: ignore[import-untyped]
 
 # Ensure repository root is importable when running from services/verdict directly.
-_REPO_ROOT = Path(__file__).resolve().parents[3]
+_PARENTS = Path(__file__).resolve().parents
+_REPO_ROOT = _PARENTS[3] if len(_PARENTS) > 3 else _PARENTS[1]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 

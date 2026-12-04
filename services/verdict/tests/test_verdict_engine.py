@@ -709,7 +709,7 @@ def test_compute_verdict_forced_gate_and_validation_errors() -> None:
         compute_verdict("idea_5", 1, "run_5", profile, dim_scores[:-1], _passing_gates(), cfg)
 
     # Duplicate dimension with count == 6
-    dup_scores = dim_scores[:-1] + [dim_scores[0].model_copy()]
+    dup_scores = [*dim_scores[:-1], dim_scores[0].model_copy()]
     with pytest.raises(ValueError, match="Duplicate dimension"):
         compute_verdict("idea_dup", 1, "run_dup", profile, dup_scores, _passing_gates(), cfg)
 
@@ -774,7 +774,7 @@ def test_additional_coverage_paths(monkeypatch: pytest.MonkeyPatch) -> None:
     assert any(s.dimension == "differentiation" and s.score == 4.5 for s in updated.scores)
 
     with pytest.raises(ValueError, match="not found in new_dim_scores"):
-        apply_whatif(orig, {"dimension": "competition", "delta": 0.5}, profile, dim_scores[:-1], gates, cfg)
+        apply_whatif(orig, {"dimension": "competition", "delta": 0.5}, profile, [d for d in dim_scores if d.dimension != "competition"] + [dim_scores[0]], gates, cfg)
 
     # Cover EngineConfigModel.to_dataclass() via POST /verdict with explicit config
     test_client = TestClient(main_mod.app)
