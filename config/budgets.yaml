@@ -1,0 +1,13 @@
+per_run:
+  max_tokens_in: 200000
+  max_tokens_out: 50000
+  max_pages_fetched: 100
+  max_steps: 200
+  max_cost_usd: 2.00
+  max_llm_calls: 100
+per_hour:
+  max_cost_usd: 10.00
+per_day:
+  max_cost_usd: 50.00
+warn_at_percent: 80
+hard_stop_at_percent: 100

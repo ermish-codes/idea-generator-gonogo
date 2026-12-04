@@ -1,0 +1,18 @@
+dimension: feasibility
+version: 3
+scale: 0-5
+description: "Technical and schedule feasibility for the student/team given their skills, hours, compute, and timeline. Higher score means easier to ship within constraints."
+anchors:
+  0: "Impossible within available hours/compute (e.g. requires training foundation models or >3x available hours)."
+  1: "Severe scope or skill gap; estimated effort far exceeds available hours."
+  2: "Tight schedule with major unknown integrations or missing core skills."
+  3: "Achievable within available hours if scope stays tight; minor learning curve."
+  4: "Well within available hours and compute budget; team already holds most required skills."
+  5: "Trivially achievable MVP well below available hours with full skill and compute alignment."
+features: [n_sources, n_platforms, n_quotes, estimated_effort_hours]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "Python CLI tool, 80h estimated vs 240h available, team knows Python"
+    expected: {score: 5, evidence_ids: ["card_gh_1#c0"]}
+  - input: "Distributed GPU video model on a single laptop in 4 weeks"
+    expected: {score: 1, evidence_ids: ["card_gh_2#c0"]}

@@ -1,0 +1,18 @@
+dimension: learning
+version: 3
+scale: 0-5
+description: "Educational, skill-growth, and portfolio value for the student. Higher score means stronger alignment with student interests and career/course learning."
+anchors:
+  0: "Zero alignment with student interests or skills; purely repetitive boilerplate."
+  1: "Minimal learning value; uses outdated or irrelevant stack."
+  2: "Slight overlap with interests, limited portfolio/engineering depth."
+  3: "Solid applied project reinforcing 1-2 target skills and matching one interest."
+  4: "Strong portfolio piece combining student skills with meaningful systems/product depth."
+  5: "Ideal capstone/portfolio project: deepens core skills, matches multiple interests, and demonstrates end-to-end engineering."
+features: [n_sources, n_platforms, n_quotes, skill_match_count, interest_match_count]
+output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+examples:
+  - input: "FastAPI + Postgres + React project for a student interested in devtools"
+    expected: {score: 5, evidence_ids: ["card_gh_1#c0"]}
+  - input: "Basic static HTML landing page"
+    expected: {score: 1, evidence_ids: ["card_ph_1#c0"]}

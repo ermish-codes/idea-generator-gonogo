@@ -1,0 +1,14 @@
+{
+  "created_at": "2026-12-04T00:00:00Z",
+  "agreement": 0.0,
+  "mean_absolute_error": null,
+  "within_one_point": 0.0,
+  "go_recall": 0.0,
+  "nogo_precision": 0.0,
+  "false_positive_go": 0,
+  "false_negative_go": 0,
+  "confusion_matrix": {},
+  "behaviour_tests_passed": 0,
+  "behaviour_tests_total": 4,
+  "notes": "Initial baseline — will be updated after first successful eval run"
+}
