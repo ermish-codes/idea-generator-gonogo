@@ -1,18 +1,91 @@
 dimension: competition
-version: 3
-scale: 0-5
-description: "Market room to enter. Higher score means FEWER direct competitors and more room for a new student-built product."
+
+version: 1
+rubric_version: competition@v1
+scale: 0-5 # higher is better for the student (less crowded / weaker competition -> more room to enter)
 anchors:
-  0: "Dominated by 5+ entrenched, well-funded direct competitors with zero unmet niche."
-  1: "Multiple strong direct competitors (3-4) solving the exact same workflow with high switching costs."
-  2: "Two or three direct competitors exist; differentiation is possible only in narrow sub-cases."
-  3: "One or two direct competitors or several indirect tools, leaving clear room for a focused entry."
-  4: "No direct competitor in the exact student/niche segment; only indirect workarounds exist."
-  5: "Blue-ocean niche with zero direct competitors and weak/manual workarounds only."
-features: [n_sources, n_platforms, n_quotes, n_direct_competitors, n_indirect_competitors]
-output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+  5: "Zero or at most 1 weak, unmaintained, or indirect competitor; clear whitespace for a student team."
+  4: "1-2 direct competitors, both niche, early-stage, or suffering from documented UX/pricing complaints."
+  3: "Moderate competition: 3-5 existing tools, mostly horizontal or priced for enterprise, leaving an underserved niche."
+  2: "Crowded market: 6+ active competitors including well-funded startups or popular open-source tools covering core needs."
+  1: "Heavily saturated by entrenched incumbents or free native features built into major platforms."
+  0: "Dominated by free, ubiquitous platform defaults or 10+ well-funded competitors with near-identical feature parity."
+features:
+  - competitor_count
+  - funded_competitor_count
+  - open_source_alternatives
+  - niche_saturation
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
 examples:
-  - input: "4 well-funded SaaS tools doing exact same automated grading"
-    expected: {score: 1, evidence_ids: ["card_g2_1#c0", "card_hn_2#c1"]}
-  - input: "Only manual spreadsheets and generic scripts mentioned across 3 sources"
-    expected: {score: 4, evidence_ids: ["card_rd_1#c0", "card_gh_2#c0", "card_hn_3#c1"]}
+  - level: 5
+    input: >
+      IDEA: Automated Urdu/English bilingual exam-paper rubric grader for Pakistani CS labs.
+      EVIDENCE:
+      [card_gh60#c0] (github, 2026-09): "No open-source tools handle mixed Urdu-English handwritten lab rubric parsing."
+      [card_hn61#c0] (hackernews, 2026-08): "Gradescope supports English/STEM rubrics only and lacks local university LMS hooks."
+    expected:
+      score: 5.0
+      confidence: 0.85
+      evidence_ids: ["card_gh60#c0", "card_hn61#c0"]
+      reason: "No direct competitor supports bilingual regional lab rubrics; ample room to enter."
+  - level: 4
+    input: >
+      IDEA: Kubernetes NetworkPolicy visual simulator for classroom clusters.
+      EVIDENCE:
+      [card_gh62#c0] (github, 2026-07): "Cilium Hubble UI exists but requires full Cilium eBPF install; too heavy for kind/calico students."
+      [card_rd63#c0] (reddit, 2026-08): "NetworkPolicy Editor web app by Cilium is static YAML-only and unmaintained since 2024."
+    expected:
+      score: 4.0
+      confidence: 0.80
+      evidence_ids: ["card_gh62#c0", "card_rd63#c0"]
+      reason: "Only 1-2 partial/stale tools exist, leaving clear room for a lightweight educational simulator."
+  - level: 3
+    input: >
+      IDEA: API changelog diff monitor for frontend teams.
+      EVIDENCE:
+      [card_hn64#c0] (hackernews, 2026-09): "Optic and Bump.sh offer OpenAPI diffing, priced mainly for enterprise API teams."
+      [card_gh65#c0] (github, 2026-08): "oasdiff is popular CLI tool but lacks Slack/PR impact summaries for React consumers."
+      [card_rd66#c0] (reddit, 2026-09): "Developers ask for simpler indie-priced schema break alerts."
+    expected:
+      score: 3.0
+      confidence: 0.78
+      evidence_ids: ["card_hn64#c0", "card_gh65#c0", "card_rd66#c0"]
+      reason: "Several competitors exist (Optic, Bump.sh, oasdiff), but enterprise focus leaves indie frontend teams open."
+  - level: 2
+    input: >
+      IDEA: AI meeting notes summarizer for Zoom calls.
+      EVIDENCE:
+      [card_hn67#c0] (hackernews, 2026-10): "Otter.ai, Fireflies, Granola, Fathom, and tl;dv already compete aggressively."
+      [card_ph68#c0] (producthunt, 2026-09): "Over 15 AI note-taker launches in the last quarter with high churn."
+    expected:
+      score: 2.0
+      confidence: 0.88
+      evidence_ids: ["card_hn67#c0", "card_ph68#c0"]
+      reason: "Crowded category with 6+ funded competitors and frequent launches."
+  - level: 1
+    input: >
+      IDEA: Basic Pomodoro timer Chrome extension with dark mode.
+      EVIDENCE:
+      [card_ph69#c0] (producthunt, 2026-05): "Hundreds of free Pomodoro extensions exist on Chrome Web Store."
+      [card_rd70#c0] (reddit, 2026-06): "macOS, Windows Clock, and browser built-ins already include focus timers."
+    expected:
+      score: 1.0
+      confidence: 0.90
+      evidence_ids: ["card_ph69#c0", "card_rd70#c0"]
+      reason: "Heavily saturated by free extensions and OS built-in focus timers."
+  - level: 0
+    input: >
+      IDEA: Free URL shortener web app.
+      EVIDENCE:
+      [card_gh71#c0] (github, 2026-04): "Bitly, TinyURL, Dub.co, Short.io, and dozens of free OSS self-hosted shorteners dominate."
+      [card_hn72#c0] (hackernews, 2026-05): "Commodity utility with zero barrier to entry and 20+ entrenched incumbents."
+    expected:
+      score: 0.0
+      confidence: 0.95
+      evidence_ids: ["card_gh71#c0", "card_hn72#c0"]
+      reason: "Completely commoditized market dominated by free, ubiquitous incumbents."
+

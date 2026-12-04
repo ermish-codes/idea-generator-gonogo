@@ -1,18 +1,84 @@
 dimension: differentiation
-version: 3
-scale: 0-5
-description: "How clearly the proposed solution addresses unmet gaps compared to existing alternatives. Higher score means stronger differentiation."
+version: 1
+rubric_version: differentiation@v1
+scale: 0-5 # higher is better for the student (clearer, defensible gap vs existing products)
 anchors:
-  0: "Exact clone of existing products with no stated differentiator."
-  1: "Cosmetic or minor UI difference only; core workflow is identical to incumbents."
-  2: "One small feature gap identified, but incumbents could replicate trivially."
-  3: "Clear, evidence-backed feature or workflow gap (2+ complaints about missing capability)."
-  4: "Strong architectural or workflow differentiator addressing recurring user complaints across 2+ platforms."
-  5: "Unique 10x wedge (e.g. offline-first, privacy-preserving, zero-config) directly validated by 4+ gap quotes."
-features: [n_sources, n_platforms, n_quotes, gap_count]
-output_schema: {score: float 0-5, confidence: float 0-1, evidence_ids: [str], reason: str}
+  5: "Unmistakable structural gap: solves a documented failure mode or workflow that existing products explicitly ignore, with a concrete mechanism."
+  4: "Strong differentiation: targets a specific underserved segment or technical approach with verified complaints about incumbents."
+  3: "Moderate differentiation: meaningful UX, integration, or vertical twist over incumbents, though replicable."
+  2: "Thin differentiation: minor UI polish, pricing tweak, or LLM-wrapper layer on top of existing tools."
+  1: "Near-clone: virtually identical features and target user as existing tools, differing only in branding."
+  0: "Exact clone of an existing product with zero verifiable gap or advantage."
+features:
+  - gap_count
+  - incumbent_complaint_matches
+  - unique_workflow_signals
+output_schema:
+  - score
+  - confidence
+  - evidence_ids
+  - reason
 examples:
-  - input: "Users on HN and GitHub wish existing tools worked offline without cloud lock-in"
-    expected: {score: 4, evidence_ids: ["card_hn_1#c0", "card_gh_2#c1"]}
-  - input: "Identical feature list to existing Chrome extension"
-    expected: {score: 1, evidence_ids: ["card_ph_1#c0"]}
+  - level: 5
+    input: >
+      IDEA: Deterministic rule-engine + evidence-locked small LLM validator for student projects.
+      EVIDENCE:
+      [card_hn80#c0] (hackernews, 2026-10): "ChatGPT wrappers hallucinate market stats and give inconsistent Go/No-Go verdicts."
+      [card_gh81#c0] (github, 2026-09): "Existing validators lack citation IDs, sensitivity analysis, and reproducible config rules."
+    expected:
+      score: 5.0
+      confidence: 0.89
+      evidence_ids: ["card_hn80#c0", "card_gh81#c0"]
+      reason: "Directly addresses verified hallucination and reproducibility failures via deterministic gates + evidence IDs."
+  - level: 4
+    input: >
+      IDEA: Offline-first Postgres branching CLI tailored for Windows WSL + Docker Compose students.
+      EVIDENCE:
+      [card_rd82#c0] (reddit, 2026-08): "Neon/Supabase cloud branching requires internet and paid tiers for multiple branches."
+      [card_gh83#c0] (github, 2026-09): "Users want fast local copy-on-write snapshot restore inside docker-compose."
+    expected:
+      score: 4.0
+      confidence: 0.82
+      evidence_ids: ["card_rd82#c0", "card_gh83#c0"]
+      reason: "Clear local/offline workflow gap where existing cloud tools charge or require remote hosting."
+  - level: 3
+    input: >
+      IDEA: Developer-focused invoice tracker that auto-parses GitHub milestone tags.
+      EVIDENCE:
+      [card_ph84#c0] (producthunt, 2026-07): "Wave and FreshBooks handle invoicing well but do not sync GitHub milestone completions."
+      [card_rd85#c0] (reddit, 2026-08): "Freelancers manually copy PR/milestone notes into invoices."
+    expected:
+      score: 3.0
+      confidence: 0.75
+      evidence_ids: ["card_ph84#c0", "card_rd85#c0"]
+      reason: "Useful workflow integration twist over generic invoicing apps, though easy for incumbents to copy."
+  - level: 2
+    input: >
+      IDEA: Minimalist Markdown note-taking app with dark purple theme and AI rewrite button.
+      EVIDENCE:
+      [card_hn86#c0] (hackernews, 2026-08): "Obsidian, Notion, and Logseq already offer Markdown, themes, and AI plugins."
+    expected:
+      score: 2.0
+      confidence: 0.80
+      evidence_ids: ["card_hn86#c0"]
+      reason: "Only cosmetic UI and generic AI rewrite differences over established note apps."
+  - level: 1
+    input: >
+      IDEA: Trello-style Kanban board for software teams.
+      EVIDENCE:
+      [card_gh87#c0] (github, 2026-06): "Trello, Linear, Jira, and Plane cover Kanban workflows for software teams thoroughly."
+    expected:
+      score: 1.0
+      confidence: 0.88
+      evidence_ids: ["card_gh87#c0"]
+      reason: "Duplicates core Kanban features for the same software team persona without a clear gap."
+  - level: 0
+    input: >
+      IDEA: Clone of Linktree with bio links and click counts.
+      EVIDENCE:
+      [card_ph88#c0] (producthunt, 2026-05): "Linktree, Bio.link, Beacons, and Bento offer identical bio-link pages and analytics."
+    expected:
+      score: 0.0
+      confidence: 0.93
+      evidence_ids: ["card_ph88#c0"]
+      reason: "Exact feature clone for the same creator audience with no documented gap."
