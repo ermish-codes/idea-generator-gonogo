@@ -73,3 +73,14 @@ services:
       - "8013:8013"
     volumes:
       - ./traces:/app/traces
+<<<<<<< HEAD
+=======
+
+  # DEV MOCK — replace with real M6
+  mock-kb:
+    build:
+      context: .
+      dockerfile: services/mock_kb/Dockerfile
+    ports:
+      - "8006:8006"
+>>>>>>> 5500cb7 (chore(dev): add dev-only mock KB service to unblock M3 development)
