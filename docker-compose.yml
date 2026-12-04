@@ -57,3 +57,10 @@ services:
       OLLAMA_BASE_URL: http://host.docker.internal:11434
     extra_hosts:
       - "host.docker.internal:host-gateway"
+
+  critic:
+    build:
+      context: .
+      dockerfile: services/critic/Dockerfile
+    ports:
+      - "8012:8012"

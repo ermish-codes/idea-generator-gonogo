@@ -10,3 +10,6 @@ traces/*.jsonl
 .coverage
 htmlcov/
 coverage.xml
+
+services/ui/.vite/
+services/ui/dist/
