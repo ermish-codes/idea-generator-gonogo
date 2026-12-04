@@ -1,0 +1,130 @@
+[
+  {
+    "id": "lbl_001",
+    "idea_text": "An offline-first CLI and VS Code extension that grades student Python and C++ lab submissions against deterministic unit tests and rubrics.",
+    "profile": {
+      "user_id": "stu_eval_1",
+      "skills": ["python", "fastapi", "pytest"],
+      "hours_per_week": 15,
+      "weeks_available": 12,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["devtools", "edtech"]
+    },
+    "human_verdict": "GO",
+    "human_score": 82.0,
+    "human_dimension_scores": {
+      "demand_pain": 4.0,
+      "competition": 4.0,
+      "differentiation": 4.0,
+      "feasibility": 4.5,
+      "risk": 4.5,
+      "learning": 4.0
+    },
+    "labeler": "A",
+    "notes": "Clear pain, strong differentiation, feasible within 12 weeks.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_002",
+    "idea_text": "Local-first Git commit visualizer and PR review checklist generator for university software engineering teams.",
+    "profile": {
+      "user_id": "stu_eval_2",
+      "skills": ["typescript", "react", "python"],
+      "hours_per_week": 12,
+      "weeks_available": 10,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["devtools"]
+    },
+    "human_verdict": "GO",
+    "human_score": 76.5,
+    "human_dimension_scores": {
+      "demand_pain": 3.5,
+      "competition": 3.5,
+      "differentiation": 3.5,
+      "feasibility": 4.5,
+      "risk": 4.0,
+      "learning": 4.0
+    },
+    "labeler": "A",
+    "notes": "Solid portfolio project with good feasibility.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_003",
+    "idea_text": "AI exam study planner that parses course syllabi PDFs and schedules weekly blocks in Google Calendar.",
+    "profile": {
+      "user_id": "stu_eval_3",
+      "skills": ["python", "react"],
+      "hours_per_week": 15,
+      "weeks_available": 12,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["edtech"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 68.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.5,
+      "competition": 2.0,
+      "differentiation": 2.5,
+      "feasibility": 4.0,
+      "risk": 3.5,
+      "learning": 4.0
+    },
+    "labeler": "A",
+    "notes": "Crowded calendar/study app niche; needs stronger differentiator.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_004",
+    "idea_text": "Yet another generic todo list app with basic dark mode and no sync.",
+    "profile": {
+      "user_id": "stu_eval_4",
+      "skills": ["html", "css"],
+      "hours_per_week": 5,
+      "weeks_available": 4,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "startup",
+      "interests": ["productivity"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 32.0,
+    "human_dimension_scores": {
+      "demand_pain": 1.5,
+      "competition": 1.0,
+      "differentiation": 1.0,
+      "feasibility": 2.5,
+      "risk": 3.0,
+      "learning": 1.5
+    },
+    "labeler": "A",
+    "notes": "Saturated market, zero differentiation, weak startup potential.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_005",
+    "idea_text": "Decentralized blockchain campus laundry machine reward token.",
+    "profile": {
+      "user_id": "stu_eval_5",
+      "skills": ["python"],
+      "hours_per_week": 10,
+      "weeks_available": 8,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["iot"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": null,
+    "labeler": "A",
+    "notes": "Fails evidence gate (insufficient independent sources).",
+    "category": "thin_evidence"
+  }
+]

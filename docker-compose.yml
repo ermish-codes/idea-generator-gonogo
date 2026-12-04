@@ -64,3 +64,12 @@ services:
       dockerfile: services/critic/Dockerfile
     ports:
       - "8012:8012"
+
+  agentops:
+    build:
+      context: .
+      dockerfile: services/agentops/Dockerfile
+    ports:
+      - "8013:8013"
+    volumes:
+      - ./traces:/app/traces
