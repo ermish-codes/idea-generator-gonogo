@@ -133,7 +133,7 @@ jobs:
           tags: idea-validator-${{ matrix.name }}:${{ github.sha }}
 
       - name: Scan image for CRITICAL vulnerabilities with Trivy
-        uses: aquasecurity/trivy-action@0.29.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: idea-validator-${{ matrix.name }}:${{ github.sha }}
           format: table
