@@ -64,13 +64,13 @@ foreach ($sts in @("postgres", "redis", "qdrant")) {
 
 Write-Host "==> Applying SHA-tagged deployments, jobs/cronjobs, HPA/ingress, and NetworkPolicy..."
 $tmpDeploy = [System.IO.Path]::GetTempFileName()
-((Get-Content k8s/04-deployments.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1)', ":$SHA_TAG") | Set-Content -Path $tmpDeploy -Encoding UTF8
+((Get-Content k8s/04-deployments.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1|sha-[a-f0-9]+)', ":$SHA_TAG") | Set-Content -Path $tmpDeploy -Encoding UTF8
 kubectl apply -f $tmpDeploy
 Remove-Item $tmpDeploy -Force
 
 kubectl -n idea-validator delete job kb-seed-job eval-job --ignore-not-found=true
 $tmpJobs = [System.IO.Path]::GetTempFileName()
-((Get-Content k8s/05-jobs-cronjobs.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1)', ":$SHA_TAG") | Set-Content -Path $tmpJobs -Encoding UTF8
+((Get-Content k8s/05-jobs-cronjobs.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1|sha-[a-f0-9]+)', ":$SHA_TAG") | Set-Content -Path $tmpJobs -Encoding UTF8
 kubectl apply -f $tmpJobs
 Remove-Item $tmpJobs -Force
 

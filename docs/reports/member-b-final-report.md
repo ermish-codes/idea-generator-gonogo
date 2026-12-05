@@ -80,4 +80,4 @@ M5 Tools (:8005) ◄── M4 Scouts (:8004) & CronJobs
 2. **Member 1 (`ermish-codes`) Actions Needed:**
    - Supply `eval/labelled_set/member1_ideas.jsonl` and `member1_labels.jsonl` (or confirm using `fixtures/labeled_set_A.json` merged in PR #32) for consensus labelling (`consensus_labels.jsonl`).
    - Confirm M8 ideation wiring inside M3/`services/ideation/`, align M9 `validators` -> M10 `scorer` (`app-config-member-a` `SCORER_URL` collision), and deduplicate `k8s/04b-deployments-member-a.yaml` / `04c-hpa-member-a.yaml`.
-   - Review open Member B PRs and trigger `.github/workflows/publish.yml` to publish updated GHCR images (`kb`, `scorer`, etc.), then supply Member 1's `README.md` run sections and Final Report Section 5 text for PDF compilation.
+   - PRs #34–#36 merged and `.github/workflows/publish.yml` (`47543111524`) published all 9 updated GHCR images (`:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41`); remaining Member 1 sync is supplying Member 1's `README.md` run sections and Final Report Section 5 text for PDF compilation.
