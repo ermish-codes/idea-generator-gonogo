@@ -63,6 +63,9 @@ python -m jobs.finetune.evaluate_models
 # Create local policy-enforcing cluster, build SHA-tagged images, deploy k8s/
 .\scripts\kind-setup.ps1
 
+# Deploy Member A services & HPA (optional when running full A+B cluster)
+kubectl apply -f k8s/01b-configmaps-member-a.yaml -f k8s/04b-deployments-member-a.yaml -f k8s/04c-hpa-member-a.yaml
+
 # Seed KB inside cluster & run checks
 kubectl apply -f k8s/05-jobs-cronjobs.yaml
 kubectl -n idea-validator top pods
@@ -74,9 +77,20 @@ kubectl -n idea-validator top pods
 .\scripts\demo_rollout_rollback.ps1
 ```
 
+### 7. Maintainer GHCR Publishing (`scouts:v0.1.1` & Service Images)
+When authorized with GHCR package write permissions (`.github/workflows/publish.yml` runs automatically on `main` pushes / `v*` tags):
+```powershell
+# Push locally built corrected Scouts image (example for maintainer):
+docker login ghcr.io -u <github-user>
+docker push ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
+# Update deployment & CronJobs in cluster:
+kubectl -n idea-validator set image deployment/scouts scouts=ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
+```
+
 ## Architecture & Decision Records
 - [Schemas Contract](schemas/README.md)
 - [ADR-001: Hybrid Search & Reranking](docs/decisions/01-hybrid-search-reranking.md)
 - [ADR-002: Fine-Tuned Scorer & Hosted Fallback](docs/decisions/02-finetuned-scorer-fallback.md)
 - [ADR-003: Single-Exit M5 & NetworkPolicy](docs/decisions/03-networkpolicy-egress-isolation.md)
+- [Member B Final Report](docs/reports/member-b-final-report.md) & [Evidence Index](docs/Evidence/README.md)
 - [AI-Usage Log](docs/ai_usage_log.md) & [Contribution Table](docs/contribution_table.md)
