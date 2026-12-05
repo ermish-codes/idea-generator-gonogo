@@ -110,7 +110,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: scout-hn
-              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.0
+              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
               imagePullPolicy: IfNotPresent
               envFrom:
                 - configMapRef:
@@ -151,7 +151,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: scout-github
-              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.0
+              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
               imagePullPolicy: IfNotPresent
               envFrom:
                 - configMapRef:
@@ -192,7 +192,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: scout-devto
-              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.0
+              image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
               imagePullPolicy: IfNotPresent
               envFrom:
                 - configMapRef:

@@ -55,7 +55,12 @@ class M5FetchClient:
         rate_limiter: SourceRateLimiter | None = None,
         max_retries: int = 2,
     ) -> None:
-        base_url = tools_url or os.getenv("TOOLS_SERVICE_URL") or "http://localhost:8005"
+        base_url = (
+            tools_url
+            or os.getenv("TOOLS_SERVICE_URL")
+            or os.getenv("TOOLS_URL")
+            or "http://localhost:8005"
+        )
         self.tools_url = base_url.rstrip("/")
         self._client = http_client
         self.rate_limiter = rate_limiter or SourceRateLimiter()
