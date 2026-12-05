@@ -1,29 +1,23 @@
 [tool.pytest.ini_options]
+addopts = "--import-mode=importlib -q"
+asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
-testpaths = [
-    "services/tools/tests",
-    "services/scouts/tests",
-    "services/kb/tests",
-    "jobs/ingestion/tests",
-    "services/analyst/tests",
-    "services/scorer/tests",
-    "jobs/finetune/tests",
-    "eval/retrieval",
-    "services/gateway/tests",
-    "services/verdict/tests",
-    "tests",
-]
+norecursedirs = ".venv node_modules __pycache__ .git traces eval/results .mypy_cache .ruff_cache .pytest_cache htmlcov"
+
+[tool.coverage.run]
+source = ["services", "jobs"]
+omit = ["*/tests/*", "*/migrations/*", "*/__init__.py"]
 
 [tool.ruff]
-line-length = 110
+line-length = 120
 target-version = "py312"
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B", "SIM", "TRY", "BLE", "RUF"]
-ignore = ["E402", "E501", "TRY003", "TRY300", "B008"]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
 
 [tool.mypy]
 python_version = "3.12"
-explicit_package_bases = true
+strict = true
 ignore_missing_imports = true
-warn_unused_ignores = false
+explicit_package_bases = true
