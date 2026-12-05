@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config-member-a
+  namespace: idea-validator
+data:
+  ORCHESTRATOR_URL: "http://orchestrator:8003"
+  SCORER_URL: "http://validators:8009"
+  SCORER_SERVICE_URL: "http://validators:8009"
+  VERDICT_URL: "http://verdict:8011"
+  VERDICT_SERVICE_URL: "http://verdict:8011"
+  CRITIC_URL: "http://critic:8012"
+  CRITIC_SERVICE_URL: "http://critic:8012"
+  AGENTOPS_URL: "http://agentops:8013"
+  AGENTOPS_SERVICE_URL: "http://agentops:8013"
+  TRACE_DIR: "/app/traces"

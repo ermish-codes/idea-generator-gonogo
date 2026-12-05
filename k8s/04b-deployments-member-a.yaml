@@ -1,0 +1,575 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: traces-pvc
+  namespace: idea-validator
+  labels:
+    app: traces-storage
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  namespace: idea-validator
+  labels:
+    app: gateway
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8000
+      targetPort: 8000
+  selector:
+    app: gateway
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: idea-validator
+  labels:
+    app: gateway
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: gateway
+          image: idea-validator-gateway:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          env:
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: app-secrets
+                  key: JWT_SECRET
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ui
+  namespace: idea-validator
+  labels:
+    app: ui
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8080
+      targetPort: 8080
+  selector:
+    app: ui
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ui
+  namespace: idea-validator
+  labels:
+    app: ui
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: ui
+  template:
+    metadata:
+      labels:
+        app: ui
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: ui
+          image: idea-validator-ui:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 8
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orchestrator
+  namespace: idea-validator
+  labels:
+    app: orchestrator
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8003
+      targetPort: 8003
+  selector:
+    app: orchestrator
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orchestrator
+  namespace: idea-validator
+  labels:
+    app: orchestrator
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: orchestrator
+  template:
+    metadata:
+      labels:
+        app: orchestrator
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: orchestrator
+          image: idea-validator-orchestrator:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8003
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          volumeMounts:
+            - name: traces-vol
+              mountPath: /app/traces
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8003
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8003
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+      volumes:
+        - name: traces-vol
+          persistentVolumeClaim:
+            claimName: traces-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: validators
+  namespace: idea-validator
+  labels:
+    app: validators
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8009
+      targetPort: 8009
+  selector:
+    app: validators
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: validators
+  namespace: idea-validator
+  labels:
+    app: validators
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: validators
+  template:
+    metadata:
+      labels:
+        app: validators
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: validators
+          image: idea-validator-validators:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8009
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8009
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8009
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 200m
+              memory: 512Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: verdict
+  namespace: idea-validator
+  labels:
+    app: verdict
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8011
+      targetPort: 8011
+  selector:
+    app: verdict
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: verdict
+  namespace: idea-validator
+  labels:
+    app: verdict
+spec:
+  replicas: 2
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: verdict
+  template:
+    metadata:
+      labels:
+        app: verdict
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: verdict
+          image: idea-validator-verdict:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8011
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          volumeMounts:
+            - name: verdict-cfg
+              mountPath: /app/config/verdict_config.yaml
+              subPath: verdict_config.yaml
+              readOnly: true
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8011
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8011
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+      volumes:
+        - name: verdict-cfg
+          configMap:
+            name: verdict-config
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: critic
+  namespace: idea-validator
+  labels:
+    app: critic
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8012
+      targetPort: 8012
+  selector:
+    app: critic
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: critic
+  namespace: idea-validator
+  labels:
+    app: critic
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: critic
+  template:
+    metadata:
+      labels:
+        app: critic
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: critic
+          image: idea-validator-critic:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8012
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8012
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8012
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agentops
+  namespace: idea-validator
+  labels:
+    app: agentops
+spec:
+  type: ClusterIP
+  ports:
+    - port: 8013
+      targetPort: 8013
+  selector:
+    app: agentops
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agentops
+  namespace: idea-validator
+  labels:
+    app: agentops
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: agentops
+  template:
+    metadata:
+      labels:
+        app: agentops
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: agentops
+          image: idea-validator-agentops:v0.1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8013
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - configMapRef:
+                name: app-config-member-a
+          volumeMounts:
+            - name: traces-vol
+              mountPath: /app/traces
+          readinessProbe:
+            httpGet:
+              path: /ready
+              port: 8013
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8013
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 300m
+              memory: 256Mi
+      volumes:
+        - name: traces-vol
+          persistentVolumeClaim:
+            claimName: traces-pvc

@@ -5,72 +5,71 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-from prometheus_client import Counter, Histogram
-
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from schemas.trace import TraceRecord
+from services._shared.metrics import safe_counter, safe_histogram
 from services.agentops.src.trace_writer import write_trace
 
-AGENTOPS_STEPS_TOTAL = Counter(
+AGENTOPS_STEPS_TOTAL = safe_counter(
     "agentops_steps_total",
     "Total agent steps executed",
     ["run_id", "agent", "kind"],
 )
-AGENTOPS_TOKENS_IN_TOTAL = Counter(
+AGENTOPS_TOKENS_IN_TOTAL = safe_counter(
     "agentops_tokens_in_total",
     "Total input tokens consumed",
     ["run_id"],
 )
-AGENTOPS_TOKENS_OUT_TOTAL = Counter(
+AGENTOPS_TOKENS_OUT_TOTAL = safe_counter(
     "agentops_tokens_out_total",
     "Total output tokens generated",
     ["run_id"],
 )
-AGENTOPS_COST_USD_TOTAL = Counter(
+AGENTOPS_COST_USD_TOTAL = safe_counter(
     "agentops_cost_usd_total",
     "Total USD cost incurred",
     ["run_id"],
 )
-AGENTOPS_CACHE_HITS_TOTAL = Counter(
+AGENTOPS_CACHE_HITS_TOTAL = safe_counter(
     "agentops_cache_hits_total",
     "Total cache hits",
     ["cache_type"],
 )
-AGENTOPS_CACHE_MISSES_TOTAL = Counter(
+AGENTOPS_CACHE_MISSES_TOTAL = safe_counter(
     "agentops_cache_misses_total",
     "Total cache misses",
     ["cache_type"],
 )
-AGENTOPS_FALLBACKS_TOTAL = Counter(
+AGENTOPS_FALLBACKS_TOTAL = safe_counter(
     "agentops_fallbacks_total",
     "Total fallback invocations",
     ["service"],
 )
-AGENTOPS_APPROVALS_REQUESTED_TOTAL = Counter(
+AGENTOPS_APPROVALS_REQUESTED_TOTAL = safe_counter(
     "agentops_approvals_requested_total",
     "Total human approvals requested",
 )
-AGENTOPS_APPROVALS_GRANTED_TOTAL = Counter(
+AGENTOPS_APPROVALS_GRANTED_TOTAL = safe_counter(
     "agentops_approvals_granted_total",
     "Total human approvals granted",
 )
-AGENTOPS_APPROVALS_DENIED_TOTAL = Counter(
+AGENTOPS_APPROVALS_DENIED_TOTAL = safe_counter(
     "agentops_approvals_denied_total",
     "Total human approvals denied",
 )
-AGENTOPS_INJECTIONS_BLOCKED_TOTAL = Counter(
+AGENTOPS_INJECTIONS_BLOCKED_TOTAL = safe_counter(
     "agentops_injections_blocked_total",
     "Total prompt injections blocked",
 )
-AGENTOPS_VERDICTS_TOTAL = Counter(
+AGENTOPS_VERDICTS_TOTAL = safe_counter(
     "agentops_verdicts_total",
     "Total verdicts emitted",
     ["verdict"],
 )
-AGENTOPS_VERDICT_LATENCY_SECONDS = Histogram(
+AGENTOPS_VERDICT_LATENCY_SECONDS = safe_histogram(
     "agentops_verdict_latency_seconds",
     "Verdict pipeline latency in seconds",
 )
