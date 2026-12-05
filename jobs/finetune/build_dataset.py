@@ -411,18 +411,36 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
 
     examples: list[dict[str, Any]] = []
 
-    # 1) 72 hand-checked rubric-anchored examples (12 per dimension = 2 per score level 0..5)
-    hc_hits, _ = asyncio.run(
-        retriever.search(query="developer tool ci kubernetes observability security", top_k=3, mode="hybrid")
-    )
+    # 1) 72 rubric-calibrated examples (12 per dimension = 2 per score level 0..5),
+    # pulling diverse dimension-relevant KB chunks so hand-checked rows span distinct cards.
+    _dim_queries: dict[str, str] = {
+        "demand_pain": "flaky CI pipeline manual debugging waste hours developer pain",
+        "competition": "open source alternative log viewer webhooks dashboard",
+        "differentiation": "local-first AST analyzer CLI zero install browser sandbox",
+        "feasibility": "python fastapi sqlite cli starter template docker",
+        "risk": "security scanner curl bash ssh authentication privacy",
+        "learning": "interactive math equations linux wasm observability systems",
+    }
+
+    async def _collect_hc() -> dict[str, list[EvidenceItem]]:
+        out: dict[str, list[EvidenceItem]] = {}
+        for d, q in _dim_queries.items():
+            hits, _ = await retriever.search(query=q, top_k=12, mode="hybrid")
+            out[d] = hits
+        return out
+
+    hc_by_dim = asyncio.run(_collect_hc())
     for dim in ALL_DIMENSIONS:
         rubric = rubrics[dim]
         templates = _HAND_CHECKED_TEMPLATES[dim]
+        dim_hits = hc_by_dim[dim]
         for variant_idx in range(2):
             for score_val, rationale, feats in templates:
                 idea_id = f"ft_hc_{dim}_{score_val}_{variant_idx}"
                 assert idea_id not in eval_ids
-                selected = hc_hits[:2] if score_val > 0 else hc_hits[:1]
+                offset = (score_val + variant_idx * 6) % max(1, len(dim_hits))
+                rotated = dim_hits[offset:] + dim_hits[:offset]
+                selected = rotated[:2] if score_val > 0 else rotated[:1]
                 cited_ids = [item.evidence_id for item in selected]
                 goal = cast(Any, ("portfolio", "startup", "course_project")[(score_val + variant_idx) % 3])
                 profile = StudentProfile(

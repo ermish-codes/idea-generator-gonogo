@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from jobs.finetune.audit_dataset import audit_dataset
 from jobs.finetune.build_dataset import (
     ALL_DIMENSIONS,
     build_and_save_dataset,
@@ -39,6 +40,16 @@ def test_dataset_meets_size_handchecked_dimensions_levels_and_zero_leakage(tmp_p
     eval_path = Path("eval/labelled_set/member2_ideas.jsonl")
     eval_ideas = {json.loads(line)["idea_id"] for line in eval_path.read_text(encoding="utf-8").splitlines() if line.strip()}
     assert not (eval_ideas & (train_ideas | val_ideas))
+
+    # Verify all 6 official YAML rubrics are reflected in dataset and audit passes cleanly
+    rep = audit_dataset(data_dir=tmp_path)
+    assert rep["dimension_score_cells_covered"] == 36
+    assert rep["train_val_idea_overlap_count"] == 0
+    assert rep["eval_set_idea_overlap_count"] == 0
+    assert rep["hand_checked_unique_cards_cited"] >= 6
+    assert "feasibility@v3" in rep["rubric_versions_used"]
+    assert "risk@v3" in rep["rubric_versions_used"]
+    assert "learning@v3" in rep["rubric_versions_used"]
 
     # Every row cites allowed real evidence_ids
     for row in train_rows[:30]:
