@@ -43,9 +43,9 @@ jobs:
 
       - name: Run unit tests & M6 retrieval CI gate
         run: >
-          pytest -v
+          pytest --import-mode=importlib -v
           services/tools services/scouts services/kb services/analyst services/scorer
-          services/gateway jobs/ingestion jobs/finetune eval/retrieval tests
+          services/gateway services/verdict jobs/ingestion jobs/finetune eval/retrieval tests
 
   ui-component-tests:
     name: UI Component Tests

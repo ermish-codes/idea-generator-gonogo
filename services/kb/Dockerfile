@@ -24,6 +24,10 @@ ENV PATH="/opt/venv/bin:$PATH" \
 COPY --from=builder /opt/venv /opt/venv
 COPY schemas/ /app/schemas/
 COPY services/kb/ /app/services/kb/
+COPY jobs/ingestion/ /app/jobs/ingestion/
+COPY eval/__init__.py /app/eval/__init__.py
+COPY eval/retrieval/ /app/eval/retrieval/
+COPY data/snapshot/ /app/data/snapshot/
 
 USER appuser
 

@@ -33,7 +33,10 @@ nodes:
 
     Write-Host "==> Installing metrics-server for kubectl top & HPA..."
     kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-    kubectl -n kube-system patch deployment metrics-server --type='json' -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+    $patchFile = [System.IO.Path]::GetTempFileName()
+    Set-Content -Path $patchFile -Value '[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]' -Encoding ASCII
+    kubectl -n kube-system patch deployment metrics-server --type=json --patch-file $patchFile
+    Remove-Item $patchFile -Force
 }
 
 Write-Host "==> Building Docker images with SHA tag: $SHA_TAG ..."
@@ -48,17 +51,35 @@ kind load docker-image "ghcr.io/ermish-codes/idea-validator-ingestion:$SHA_TAG" 
 docker build -f "services/ui/Dockerfile" -t "ghcr.io/ermish-codes/idea-validator-ui:$SHA_TAG" ./services/ui
 kind load docker-image "ghcr.io/ermish-codes/idea-validator-ui:$SHA_TAG" --name $CLUSTER_NAME
 
-Write-Host "==> Applying k8s manifests..."
+Write-Host "==> Applying core k8s manifests (namespace, configmaps, secrets, statefulsets)..."
 kubectl apply -f k8s/00-namespace.yaml
 kubectl apply -f k8s/01-configmaps.yaml
 kubectl apply -f k8s/02-secrets.example.yaml
 kubectl apply -f k8s/03-statefulsets.yaml
-kubectl apply -f k8s/04-deployments.yaml
+
+Write-Host "==> Waiting for postgres, redis, and qdrant StatefulSets to become Ready..."
+foreach ($sts in @("postgres", "redis", "qdrant")) {
+    kubectl -n idea-validator rollout status "statefulset/$sts" --timeout=180s
+}
+
+Write-Host "==> Applying SHA-tagged deployments, jobs/cronjobs, HPA/ingress, and NetworkPolicy..."
+$tmpDeploy = [System.IO.Path]::GetTempFileName()
+((Get-Content k8s/04-deployments.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1)', ":$SHA_TAG") | Set-Content -Path $tmpDeploy -Encoding UTF8
+kubectl apply -f $tmpDeploy
+Remove-Item $tmpDeploy -Force
+
+kubectl -n idea-validator delete job kb-seed-job eval-job --ignore-not-found=true
+$tmpJobs = [System.IO.Path]::GetTempFileName()
+((Get-Content k8s/05-jobs-cronjobs.yaml -Raw) -replace ':(v0\.1\.0|v0\.1\.1)', ":$SHA_TAG") | Set-Content -Path $tmpJobs -Encoding UTF8
+kubectl apply -f $tmpJobs
+Remove-Item $tmpJobs -Force
+
 kubectl apply -f k8s/06-hpa-ingress.yaml
 kubectl apply -f k8s/07-networkpolicy.yaml
 
+Write-Host "==> Restarting deployments so loaded images are picked up..."
 foreach ($svc in ($pyServices + @("ui"))) {
-    kubectl -n idea-validator set image "deployment/$svc" "${svc}=ghcr.io/ermish-codes/idea-validator-${svc}:$SHA_TAG"
+    kubectl -n idea-validator rollout restart "deployment/$svc"
 }
 
 Write-Host "==> Waiting for deployments..."

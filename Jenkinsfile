@@ -24,8 +24,8 @@ pipeline {
       steps {
         sh '''
           python3 -m pip install -r requirements.txt -r requirements-dev.txt
-          ruff check services/tools services/scouts services/kb services/analyst services/scorer jobs/ingestion eval/retrieval
-          pytest -v eval/retrieval services/tools services/scouts services/kb services/analyst services/scorer jobs/ingestion jobs/finetune
+          ruff check services/tools services/scouts services/kb services/analyst services/scorer jobs/ingestion eval/retrieval tests
+          pytest --import-mode=importlib -v eval/retrieval services/tools services/scouts services/kb services/analyst services/scorer jobs/ingestion jobs/finetune tests
         '''
       }
     }
@@ -99,10 +99,12 @@ pipeline {
 
   post {
     failure {
-      echo 'Pipeline failed — halting promotion and triggering rollback check if deployment started.'
+      echo 'Pipeline failed — rolling back all updated deployments and halting promotion.'
       sh '''
-        kubectl -n "${NAMESPACE}" rollout undo deployment/gateway || true
-        kubectl -n "${NAMESPACE}" rollout undo deployment/kb || true
+        for svc in tools scouts kb analyst scorer verdict gateway ui; do
+          kubectl -n "${NAMESPACE}" rollout undo "deployment/${svc}" || true
+          kubectl -n "${NAMESPACE}" rollout status "deployment/${svc}" --timeout=120s || true
+        done
       '''
     }
   }
