@@ -153,7 +153,7 @@ def test_flat_trend_small_cluster_folding_and_empty_input(analyst_client: TestCl
 
     # Equal monthly mentions (1/mo) across 3 months without heavy launches -> "flat"
     # Plus 1 lonely fintech card folds into general-saas when min_cluster_size=2
-    flat_cards = [
+    flat_cards: list[dict[str, Any]] = [
         {
             "id": f"card_sec_{idx}",
             "name": f"SecTool{idx}",
