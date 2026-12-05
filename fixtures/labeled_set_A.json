@@ -1,0 +1,542 @@
+[
+  {
+    "id": "lbl_a_001",
+    "idea_text": "Offline VS Code Python grader extension for CS teaching assistants with rubric-based test execution and CSV export.",
+    "profile": {
+      "user_id": "member_a_01",
+      "skills": ["typescript", "python", "vscode-api"],
+      "hours_per_week": 15,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["edtech", "devtools"]
+    },
+    "human_verdict": "GO",
+    "human_score": 84.0,
+    "human_dimension_scores": {
+      "demand_pain": 4.3,
+      "competition": 4.0,
+      "differentiation": 4.1,
+      "feasibility": 4.5,
+      "risk": 4.4,
+      "learning": 3.8
+    },
+    "labeler": "A",
+    "notes": "Strong TA pain across university forums; offline-first avoids FERPA/cloud risk.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_a_002",
+    "idea_text": "Structured peer review platform for undergraduate CS courses with anonymized diff annotations and rubric calibration.",
+    "profile": {
+      "user_id": "member_a_02",
+      "skills": ["python", "react", "postgres"],
+      "hours_per_week": 20,
+      "weeks_available": 12,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "startup",
+      "interests": ["edtech", "collaboration"]
+    },
+    "human_verdict": "GO",
+    "human_score": 80.0,
+    "human_dimension_scores": {
+      "demand_pain": 4.1,
+      "competition": 3.8,
+      "differentiation": 4.0,
+      "feasibility": 4.1,
+      "risk": 4.0,
+      "learning": 3.9
+    },
+    "labeler": "A",
+    "notes": "Clear gap in LMS peer-review workflows for code assignments.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_a_003",
+    "idea_text": "Local-first CLI for tracking skills gaps in developer resumes against target job descriptions using deterministic keyword and AST project analysis.",
+    "profile": {
+      "user_id": "member_a_03",
+      "skills": ["python", "cli", "nlp"],
+      "hours_per_week": 12,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["devtools", "careers"]
+    },
+    "human_verdict": "GO",
+    "human_score": 78.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.9,
+      "competition": 3.7,
+      "differentiation": 3.9,
+      "feasibility": 4.3,
+      "risk": 4.5,
+      "learning": 3.7
+    },
+    "labeler": "A",
+    "notes": "Privacy-preserving local CLI differentiates from SaaS resume scanners.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_a_004",
+    "idea_text": "HIPAA-compliant local-first patient note-taking and SOAP template tool for solo clinicians with encrypted on-device storage.",
+    "profile": {
+      "user_id": "member_a_04",
+      "skills": ["typescript", "electron", "sqlite", "encryption"],
+      "hours_per_week": 25,
+      "weeks_available": 12,
+      "team_size": 3,
+      "compute": "laptop",
+      "goal": "startup",
+      "interests": ["healthcare", "privacy"]
+    },
+    "human_verdict": "GO",
+    "human_score": 82.0,
+    "human_dimension_scores": {
+      "demand_pain": 4.4,
+      "competition": 3.8,
+      "differentiation": 4.2,
+      "feasibility": 4.0,
+      "risk": 3.7,
+      "learning": 4.0
+    },
+    "labeler": "A",
+    "notes": "Solo therapists and clinicians dislike bloated EHRs; on-device encryption limits HIPAA surface.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_a_005",
+    "idea_text": "Deterministic pixel-art sprite sheet packer and palette linter CLI for Godot indie game developers.",
+    "profile": {
+      "user_id": "member_a_05",
+      "skills": ["python", "rust", "godot"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["gaming", "creative-tools"]
+    },
+    "human_verdict": "GO",
+    "human_score": 76.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.7,
+      "competition": 3.9,
+      "differentiation": 3.8,
+      "feasibility": 4.4,
+      "risk": 4.6,
+      "learning": 4.1
+    },
+    "labeler": "A",
+    "notes": "Focused indie-gamedev utility, low risk, easily achievable in 10 weeks.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_a_006",
+    "idea_text": "Twitter clone with chronological feed, hashtags, and public profiles.",
+    "profile": {
+      "user_id": "member_a_06",
+      "skills": ["react", "node", "postgres"],
+      "hours_per_week": 20,
+      "weeks_available": 10,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "startup",
+      "interests": ["social", "community"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 28.0,
+    "human_dimension_scores": {
+      "demand_pain": 1.5,
+      "competition": 1.1,
+      "differentiation": 1.3,
+      "feasibility": 3.2,
+      "risk": 2.4,
+      "learning": 2.0
+    },
+    "labeler": "A",
+    "notes": "Heavily saturated by X, Bluesky, Threads, and Mastodon; zero differentiation.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_a_007",
+    "idea_text": "FDA-approved autonomous medical diagnosis AI trained on hospital radiology scans by a two-person student team.",
+    "profile": {
+      "user_id": "member_a_07",
+      "skills": ["python", "pytorch"],
+      "hours_per_week": 20,
+      "weeks_available": 8,
+      "team_size": 2,
+      "compute": "free_gpu",
+      "goal": "startup",
+      "interests": ["healthcare", "ai"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 22.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.5,
+      "competition": 2.0,
+      "differentiation": 2.2,
+      "feasibility": 1.2,
+      "risk": 1.0,
+      "learning": 2.8
+    },
+    "labeler": "A",
+    "notes": "Severe regulatory/FDA clearance and patient-safety blocker plus impossible compute/data scope.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_a_008",
+    "idea_text": "Public blockchain-based municipal election voting and real-time tax treasury app.",
+    "profile": {
+      "user_id": "member_a_08",
+      "skills": ["solidity", "typescript", "react"],
+      "hours_per_week": 15,
+      "weeks_available": 10,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["fintech", "civic-tech"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 30.0,
+    "human_dimension_scores": {
+      "demand_pain": 1.8,
+      "competition": 2.2,
+      "differentiation": 1.9,
+      "feasibility": 1.8,
+      "risk": 1.3,
+      "learning": 2.5
+    },
+    "labeler": "A",
+    "notes": "High legal/electoral compliance risk and ballot-secrecy vulnerabilities.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_a_009",
+    "idea_text": "Another generic to-do list web app with tags, due dates, and dark mode.",
+    "profile": {
+      "user_id": "member_a_09",
+      "skills": ["html", "css", "javascript"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["productivity"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 32.0,
+    "human_dimension_scores": {
+      "demand_pain": 1.6,
+      "competition": 1.0,
+      "differentiation": 1.2,
+      "feasibility": 4.2,
+      "risk": 4.0,
+      "learning": 1.8
+    },
+    "labeler": "A",
+    "notes": "Dominated by free built-in OS reminders, Todoist, TickTick, and Notion.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_a_010",
+    "idea_text": "Full-internet web search engine that crawls and indexes the entire web from scratch for a solo CS student.",
+    "profile": {
+      "user_id": "member_a_10",
+      "skills": ["python", "go"],
+      "hours_per_week": 10,
+      "weeks_available": 12,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["productivity", "systems"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 24.0,
+    "human_dimension_scores": {
+      "demand_pain": 2.0,
+      "competition": 1.0,
+      "differentiation": 1.5,
+      "feasibility": 1.0,
+      "risk": 2.2,
+      "learning": 3.0
+    },
+    "labeler": "A",
+    "notes": "Impossible bandwidth, storage, and compute requirements on a laptop.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_a_011",
+    "idea_text": "AI flashcard generator and interactive programming tutor for introductory Python students.",
+    "profile": {
+      "user_id": "member_a_11",
+      "skills": ["python", "react", "llm-apis"],
+      "hours_per_week": 14,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "free_gpu",
+      "goal": "portfolio",
+      "interests": ["edtech", "ai"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 58.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.4,
+      "competition": 2.2,
+      "differentiation": 2.3,
+      "feasibility": 3.5,
+      "risk": 3.4,
+      "learning": 3.6
+    },
+    "labeler": "A",
+    "notes": "Crowded AI tutor/flashcard space; needs a sharper university-curriculum niche to stand out.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_a_012",
+    "idea_text": "Local development environment snapshot manager and container port-conflict resolver for polyglot monorepos.",
+    "profile": {
+      "user_id": "member_a_12",
+      "skills": ["go", "docker", "linux"],
+      "hours_per_week": 15,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["devtools", "containers"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 60.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.3,
+      "competition": 2.4,
+      "differentiation": 2.5,
+      "feasibility": 3.2,
+      "risk": 3.8,
+      "learning": 3.7
+    },
+    "labeler": "A",
+    "notes": "Devcontainers, Nix, and Docker Compose already overlap heavily; narrow to one stack.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_a_013",
+    "idea_text": "Patient-facing medication adherence reminder mobile app with caregiver SMS escalation alerts.",
+    "profile": {
+      "user_id": "member_a_13",
+      "skills": ["react-native", "typescript", "postgres"],
+      "hours_per_week": 20,
+      "weeks_available": 12,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "startup",
+      "interests": ["healthcare", "mobile"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 59.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.6,
+      "competition": 2.4,
+      "differentiation": 2.5,
+      "feasibility": 3.4,
+      "risk": 3.0,
+      "learning": 3.2
+    },
+    "labeler": "A",
+    "notes": "Dozens of pill-reminder apps exist; caregiver escalation for a specific chronic condition could work.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_a_014",
+    "idea_text": "Personal expense tracker with AI receipt OCR and automatic split-bill categorization.",
+    "profile": {
+      "user_id": "member_a_14",
+      "skills": ["python", "react", "ocr"],
+      "hours_per_week": 12,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "free_gpu",
+      "goal": "portfolio",
+      "interests": ["fintech", "productivity"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 56.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.2,
+      "competition": 2.4,
+      "differentiation": 2.3,
+      "feasibility": 3.1,
+      "risk": 3.3,
+      "learning": 3.4
+    },
+    "labeler": "A",
+    "notes": "Crowded market (Splitwise, Expensify, Monarch); pivot to student-club reimbursement workflows.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_a_015",
+    "idea_text": "AI meeting summarizer that extracts action items from recorded remote engineering standups.",
+    "profile": {
+      "user_id": "member_a_15",
+      "skills": ["python", "typescript", "whisper"],
+      "hours_per_week": 22,
+      "weeks_available": 10,
+      "team_size": 3,
+      "compute": "free_gpu",
+      "goal": "startup",
+      "interests": ["productivity", "ai"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 61.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.5,
+      "competition": 2.5,
+      "differentiation": 2.4,
+      "feasibility": 3.6,
+      "risk": 3.2,
+      "learning": 3.5
+    },
+    "labeler": "A",
+    "notes": "Otter, Fireflies, Zoom AI, and Granola crowd this space; differentiate via local Jira/GitHub sync.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_a_016",
+    "idea_text": "VS Code debugger extension for an obscure Forth stack-machine microcontroller dialect.",
+    "profile": {
+      "user_id": "member_a_16",
+      "skills": ["typescript", "c", "embedded"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["devtools", "embedded"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.1,
+      "competition": 3.8,
+      "differentiation": 3.5,
+      "feasibility": 3.2,
+      "risk": 4.0,
+      "learning": 3.9
+    },
+    "labeler": "A",
+    "notes": "Too niche to find 3 independent sources across 2 platforms.",
+    "category": "thin_evidence"
+  },
+  {
+    "id": "lbl_a_017",
+    "idea_text": "Niche podcast transcript search engine tailored for a small regional alpine-hiking subreddit.",
+    "profile": {
+      "user_id": "member_a_17",
+      "skills": ["python", "sqlite", "fts5"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["social", "audio"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.0,
+      "competition": 3.6,
+      "differentiation": 3.4,
+      "feasibility": 3.7,
+      "risk": 3.8,
+      "learning": 3.3
+    },
+    "labeler": "A",
+    "notes": "Only a single subreddit thread; insufficient cross-platform validation.",
+    "category": "thin_evidence"
+  },
+  {
+    "id": "lbl_a_018",
+    "idea_text": "Chiptune tracker and ROM export plugin for a vintage 1980s home-computer sound chip hobbyist group.",
+    "profile": {
+      "user_id": "member_a_18",
+      "skills": ["c++", "webassembly", "audio"],
+      "hours_per_week": 8,
+      "weeks_available": 12,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["gaming", "creative-tools"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.0,
+      "competition": 3.9,
+      "differentiation": 3.6,
+      "feasibility": 3.3,
+      "risk": 4.0,
+      "learning": 3.8
+    },
+    "labeler": "A",
+    "notes": "Obscure retro-computing hobby without enough public evidence items.",
+    "category": "thin_evidence"
+  },
+  {
+    "id": "lbl_a_019",
+    "idea_text": "Micro-grid solar inverter telemetry visualizer for off-grid rural tiny-home co-ops.",
+    "profile": {
+      "user_id": "member_a_19",
+      "skills": ["python", "timeseries", "react"],
+      "hours_per_week": 12,
+      "weeks_available": 10,
+      "team_size": 2,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["sustainability", "iot"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.4,
+      "competition": 3.5,
+      "differentiation": 3.4,
+      "feasibility": 3.1,
+      "risk": 3.6,
+      "learning": 3.5
+    },
+    "labeler": "A",
+    "notes": "Interesting sustainability niche, but lacks 3 independent sources on 2 platforms.",
+    "category": "thin_evidence"
+  },
+  {
+    "id": "lbl_a_020",
+    "idea_text": "Community seed-library inventory and germination-rate tracker for urban balcony gardeners.",
+    "profile": {
+      "user_id": "member_a_20",
+      "skills": ["typescript", "nextjs", "sqlite"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["sustainability", "community"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.0,
+      "competition": 3.7,
+      "differentiation": 3.3,
+      "feasibility": 3.8,
+      "risk": 4.0,
+      "learning": 3.2
+    },
+    "labeler": "A",
+    "notes": "Insufficient external evidence of recurring pain across platforms.",
+    "category": "thin_evidence"
+  }
+]

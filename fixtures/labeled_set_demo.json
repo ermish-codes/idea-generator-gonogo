@@ -1,0 +1,137 @@
+[
+  {
+    "id": "lbl_demo_001",
+    "idea_text": "Automated pytest flakiness detector CLI that bisects Git commits locally.",
+    "profile": {
+      "user_id": "demo_u1",
+      "skills": ["python", "git", "ci"],
+      "hours_per_week": 12,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["devtools", "testing"]
+    },
+    "human_verdict": "GO",
+    "human_score": 82.0,
+    "human_dimension_scores": {
+      "demand_pain": 4.2,
+      "competition": 3.8,
+      "differentiation": 4.0,
+      "feasibility": 4.4,
+      "risk": 4.2,
+      "learning": 4.0
+    },
+    "labeler": "A",
+    "notes": "Clear developer pain, feasible in 10 weeks on laptop.",
+    "category": "clear_go"
+  },
+  {
+    "id": "lbl_demo_002",
+    "idea_text": "Another generic todo list app with dark mode and no integrations.",
+    "profile": {
+      "user_id": "demo_u2",
+      "skills": ["html", "css", "javascript"],
+      "hours_per_week": 8,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["productivity"]
+    },
+    "human_verdict": "NO-GO",
+    "human_score": 34.0,
+    "human_dimension_scores": {
+      "demand_pain": 1.8,
+      "competition": 1.0,
+      "differentiation": 1.2,
+      "feasibility": 3.5,
+      "risk": 2.0,
+      "learning": 1.5
+    },
+    "labeler": "A",
+    "notes": "Saturated market with minimal differentiation.",
+    "category": "clear_no_go"
+  },
+  {
+    "id": "lbl_demo_003",
+    "idea_text": "Lightweight SQL query cost estimator for SQLite and DuckDB notebooks.",
+    "profile": {
+      "user_id": "demo_u3",
+      "skills": ["python", "sql"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["databases", "analytics"]
+    },
+    "human_verdict": "GO",
+    "human_score": 68.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.5,
+      "competition": 3.2,
+      "differentiation": 3.4,
+      "feasibility": 3.6,
+      "risk": 3.5,
+      "learning": 3.3
+    },
+    "labeler": "A",
+    "notes": "Borderline GO that benefits from slightly lower T_go.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_demo_004",
+    "idea_text": "Browser extension that summarizes academic PDFs using local WebGPU models.",
+    "profile": {
+      "user_id": "demo_u4",
+      "skills": ["typescript", "react"],
+      "hours_per_week": 10,
+      "weeks_available": 10,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "course_project",
+      "interests": ["ml", "browsers"]
+    },
+    "human_verdict": "PIVOT",
+    "human_score": 56.0,
+    "human_dimension_scores": {
+      "demand_pain": 3.1,
+      "competition": 2.2,
+      "differentiation": 2.8,
+      "feasibility": 2.6,
+      "risk": 3.0,
+      "learning": 3.4
+    },
+    "labeler": "B",
+    "notes": "Crowded space; needs narrower niche pivot.",
+    "category": "borderline"
+  },
+  {
+    "id": "lbl_demo_005",
+    "idea_text": "Niche firmware linter for legacy industrial PLC controllers.",
+    "profile": {
+      "user_id": "demo_u5",
+      "skills": ["c", "embedded"],
+      "hours_per_week": 10,
+      "weeks_available": 12,
+      "team_size": 1,
+      "compute": "laptop",
+      "goal": "portfolio",
+      "interests": ["embedded", "tooling"]
+    },
+    "human_verdict": "INSUFFICIENT_EVIDENCE",
+    "human_score": null,
+    "human_dimension_scores": {
+      "demand_pain": 3.0,
+      "competition": 3.0,
+      "differentiation": 3.0,
+      "feasibility": 3.0,
+      "risk": 3.0,
+      "learning": 3.0
+    },
+    "labeler": "B",
+    "notes": "Only 1 source on 1 platform; evidence gate fails.",
+    "category": "thin_evidence"
+  }
+]
