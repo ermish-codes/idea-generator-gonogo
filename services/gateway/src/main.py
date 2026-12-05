@@ -1,21 +1,26 @@
-"""FastAPI gateway application for Idea Validator (M2)."""
+"""FastAPI gateway application for Idea Validator (M1 + M2)."""
 
 from __future__ import annotations
 
 import os
 import sys
 import time
-from collections.abc import Awaitable, Callable
+from collections.abc import AsyncIterator, Awaitable, Callable
+from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Response, status
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
+from services.gateway.src.clients.orchestrator_client import OrchestratorClient
+from services.gateway.src.middleware.rate_limit import check_ip_rate_limit
 from services.gateway.src.routes.auth import router as auth_router
+from services.gateway.src.routes.ideas import router as ideas_router
 from services.gateway.src.routes.metrics import (
     HTTP_REQUEST_DURATION_SECONDS,
     HTTP_REQUESTS_TOTAL,
@@ -24,8 +29,24 @@ from services.gateway.src.routes.metrics import (
     router as metrics_router,
 )
 from services.gateway.src.routes.profile import router as profile_router
+from services.gateway.src.routes.runs import router as runs_router
 
-app = FastAPI(title="Idea Validator Gateway", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(application: FastAPI) -> AsyncIterator[None]:
+    """Initialize and tear down shared OrchestratorClient singleton."""
+    orch_url = os.getenv("ORCHESTRATOR_URL", "").strip()
+    if not orch_url:
+        raise RuntimeError("ORCHESTRATOR_URL environment variable is required")
+    client = OrchestratorClient(orch_url)
+    application.state.orchestrator = client
+    try:
+        yield
+    finally:
+        await client.close()
+
+
+app = FastAPI(title="Idea Validator Gateway", version="1.0.0", lifespan=lifespan)
 
 _DEV_ALLOW_ALL = os.getenv("CORS_ALLOW_ALL", "true").lower() in ("1", "true", "yes")
 _ALLOWED_ORIGINS = (
@@ -53,9 +74,13 @@ async def prometheus_http_middleware(
     request: Request,
     call_next: Callable[[Request], Awaitable[Response]],
 ) -> Response:
-    """Record request count and latency for Prometheus."""
+    """Apply fallback IP rate limiting and record Prometheus HTTP metrics."""
     start = time.perf_counter()
-    response = await call_next(request)
+    try:
+        await check_ip_rate_limit(request)
+        response = await call_next(request)
+    except HTTPException as exc:
+        response = JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
     elapsed = time.perf_counter() - start
     path = request.url.path
     HTTP_REQUESTS_TOTAL.labels(
@@ -73,65 +98,5 @@ async def prometheus_http_middleware(
 app.include_router(auth_router)
 app.include_router(profile_router)
 app.include_router(metrics_router)
-
-
-def _not_implemented(route_name: str) -> HTTPException:
-    return HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail=f"{route_name} is not implemented in M2 (scheduled for M1/M3)",
-    )
-
-
-@app.post("/discover")
-async def discover_placeholder() -> None:
-    raise _not_implemented("POST /discover")
-
-
-@app.post("/validate")
-async def validate_placeholder() -> None:
-    raise _not_implemented("POST /validate")
-
-
-@app.get("/runs/{run_id}")
-async def get_run_placeholder(run_id: str) -> None:
-    raise _not_implemented(f"GET /runs/{run_id}")
-
-
-@app.get("/runs/{run_id}/events")
-async def get_run_events_placeholder(run_id: str) -> None:
-    raise _not_implemented(f"GET /runs/{run_id}/events")
-
-
-@app.post("/runs/{run_id}/answer")
-async def answer_run_placeholder(run_id: str) -> None:
-    raise _not_implemented(f"POST /runs/{run_id}/answer")
-
-
-@app.post("/runs/{run_id}/approve")
-async def approve_run_placeholder(run_id: str) -> None:
-    raise _not_implemented(f"POST /runs/{run_id}/approve")
-
-
-@app.post("/ideas/{idea_id}/challenge")
-async def challenge_idea_placeholder(idea_id: str) -> None:
-    raise _not_implemented(f"POST /ideas/{idea_id}/challenge")
-
-
-@app.post("/ideas/{idea_id}/whatif")
-async def whatif_idea_placeholder(idea_id: str) -> None:
-    raise _not_implemented(f"POST /ideas/{idea_id}/whatif")
-
-
-@app.get("/ideas")
-async def list_ideas_placeholder() -> None:
-    raise _not_implemented("GET /ideas")
-
-
-@app.get("/ideas/{idea_id}/versions")
-async def idea_versions_placeholder(idea_id: str) -> None:
-    raise _not_implemented(f"GET /ideas/{idea_id}/versions")
-
-
-@app.get("/compare")
-async def compare_placeholder() -> None:
-    raise _not_implemented("GET /compare")
+app.include_router(runs_router, prefix="", tags=["runs"])
+app.include_router(ideas_router, prefix="", tags=["ideas"])

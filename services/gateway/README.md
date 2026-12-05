@@ -77,3 +77,35 @@ Get Profile:
 curl -s http://localhost:8000/profile \
   -H "Authorization: Bearer <TOKEN>"
 ```
+
+Validate Idea (returns `run_id` + `events_url`):
+
+```bash
+curl -s -X POST http://localhost:8000/validate \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"idea_text": "Offline VS Code grader for CS TAs"}'
+```
+
+Stream SSE Events:
+
+```bash
+curl -N http://localhost:8000/runs/<RUN_ID>/events \
+  -H "Authorization: Bearer <TOKEN>"
+```
+
+Run What-If Simulation:
+
+```bash
+curl -s -X POST http://localhost:8000/ideas/<IDEA_ID>/whatif \
+  -H "Authorization: Bearer <TOKEN>" \
+  -H "Content-Type: application/json" \
+  -d '{"original_verdict": {...}, "change": {"dimension": "competition", "new_score": 3.0}, "profile": {...}}'
+```
+
+Compare Two Ideas:
+
+```bash
+curl -s "http://localhost:8000/compare?a=<IDEA_A>&b=<IDEA_B>" \
+  -H "Authorization: Bearer <TOKEN>"
+```

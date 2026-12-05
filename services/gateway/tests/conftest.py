@@ -86,9 +86,11 @@ def fake_redis() -> Generator[fakeredis.aioredis.FakeRedis, None, None]:
 def client(
     sqlite_engine: Engine,
     fake_redis: fakeredis.aioredis.FakeRedis,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> Generator[TestClient, None, None]:
     """FastAPI TestClient backed by in-memory SQLite and fakeredis."""
     _ = fake_redis
+    monkeypatch.setenv("ORCHESTRATOR_URL", "http://localhost:8003")
     session_factory = sessionmaker(bind=sqlite_engine, expire_on_commit=False)
 
     async def _override_get_session() -> AsyncGenerator[Any, None]:

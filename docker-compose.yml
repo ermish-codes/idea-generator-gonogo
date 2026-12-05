@@ -33,7 +33,7 @@ services:
     volumes:
       - qdrant_data:/qdrant/storage
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://localhost:6333/readyz || exit 1"]
+      test: [ "CMD-SHELL", "wget -qO- http://localhost:6333/readyz || exit 1" ]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -79,8 +79,7 @@ services:
       qdrant:
         condition: service_healthy
     command: >
-      sh -c "alembic -c services/kb/alembic.ini upgrade head &&
-      uvicorn services.kb.src.main:app --host 0.0.0.0 --port 8006"
+      sh -c "alembic -c services/kb/alembic.ini upgrade head && uvicorn services.kb.src.main:app --host 0.0.0.0 --port 8006"
 
   analyst:
     build:
@@ -131,6 +130,7 @@ services:
     environment:
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator
       REDIS_URL: redis://redis:6379/0
+      ORCHESTRATOR_URL: http://orchestrator:8003
       JWT_SECRET: ${JWT_SECRET:-change-me-in-production}
       CORS_ALLOW_ALL: "true"
       VERDICT_URL: http://verdict:8011
@@ -147,10 +147,10 @@ services:
         condition: service_healthy
       verdict:
         condition: service_started
+      orchestrator:
+        condition: service_started
     command: >
-
-      sh -c "alembic -c services/gateway/alembic.ini upgrade head &&
-      uvicorn services.gateway.src.main:app --host 0.0.0.0 --port 8000"
+      sh -c "alembic -c services/gateway/alembic.ini upgrade head && uvicorn services.gateway.src.main:app --host 0.0.0.0 --port 8000"
 
   ui:
     build:
@@ -165,14 +165,14 @@ services:
     build:
       context: .
       dockerfile: jobs/ingestion/Dockerfile
-    profiles: ["seed"]
+    profiles: [ "seed" ]
     environment:
       KB_SERVICE_URL: http://kb:8006
       SCOUTS_SERVICE_URL: http://scouts:8004
       DATABASE_URL: postgresql+asyncpg://postgres:postgres@postgres:5432/ideavalidator
     depends_on:
       - kb
-    command: ["python", "-m", "jobs.ingestion.ingest", "--mode", "snapshot", "--kb-url", "http://kb:8006"]
+    command: [ "python", "-m", "jobs.ingestion.ingest", "--mode", "snapshot", "--kb-url", "http://kb:8006" ]
 
   validators:
     build:
@@ -232,7 +232,7 @@ services:
       - critic
       - agentops
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')"]
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8003/health')" ]
       interval: 30s
       timeout: 3s
       retries: 3

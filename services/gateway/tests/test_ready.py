@@ -40,17 +40,3 @@ def test_ready_returns_503_when_db_down(client: TestClient) -> None:
     resp = client.get("/ready")
     assert resp.status_code == 503
     assert resp.json() == {"status": "unavailable"}
-
-
-def test_placeholder_routes_return_501(client: TestClient) -> None:
-    assert client.post("/discover").status_code == 501
-    assert client.post("/validate").status_code == 501
-    assert client.get("/runs/run_1").status_code == 501
-    assert client.get("/runs/run_1/events").status_code == 501
-    assert client.post("/runs/run_1/answer").status_code == 501
-    assert client.post("/runs/run_1/approve").status_code == 501
-    assert client.post("/ideas/idea_1/challenge").status_code == 501
-    assert client.post("/ideas/idea_1/whatif").status_code == 501
-    assert client.get("/ideas").status_code == 501
-    assert client.get("/ideas/idea_1/versions").status_code == 501
-    assert client.get("/compare").status_code == 501
