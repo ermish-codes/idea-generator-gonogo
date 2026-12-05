@@ -13,9 +13,9 @@ Both team members fill and sign this table after verifying alignment against `gi
 | **Platform, CI/CD & Kubernetes** | Branch protection, initial `gateway`/`verdict`/`ui` Dockerfiles & Postgres/Redis compose | `.github/workflows/pr-checks.yml`, `Jenkinsfile`, all 9 service Dockerfiles, full `docker-compose.yml`, complete `k8s/` suite (Deployments, StatefulSets, Jobs/CronJobs, HPA, Ingress, NetworkPolicy), `scripts/` (Calico kind setup, rollout/rollback, NetworkPolicy proof) |
 | **PR Reviews, ADRs & Docs** | Reviews B's PRs; writes 2 ADRs; leads Final Report summary/verdict/AgenticOps | Reviews A's PRs; authored 3 ADRs (`docs/decisions/`); Platform/KB/Fine-tuning README, Evidence Index & Member B Final Report (`docs/reports/member-b-final-report.md`) |
 | **Modules owned** | M1, M2, M3, M8 (in M3), M9, M11, M12, M13 | M4, M5, M6, M6i, M7, M10, M10t, M14 |
-| **Major PRs authored** | TBD | TBD |
-| **PRs reviewed** | TBD | TBD |
-| **Commits** | TBD | TBD |
+| **Major PRs authored** | TBD | 13+ merged PRs (PRs #12, #24, #26, #27, #30, #33–#36) |
+| **PRs reviewed** | TBD | 1+ PR review |
+| **Commits** | TBD | 27+ commits on `main` |
 | **Approximate hours** | TBD | TBD |
 | **Design decision records** | ADR-003 (injection), ADR-004 (trace), ADR-005 (orchestrator) | ADR-001 (hybrid search), ADR-002 (fine-tuned scorer), ADR-003 (NetworkPolicy) |
 

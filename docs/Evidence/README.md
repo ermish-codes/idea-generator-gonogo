@@ -27,7 +27,7 @@ Tracks every verified screenshot/log artifact in `docs/Evidence/` alongside rema
 
 | Section 6 Requirement | Blocker / Dependency | How to Capture |
 |---|---|---|
-| **Failing GitHub Actions run** | Requires triggering a deliberate test/lint failure in a PR branch | Open a test PR violating a check, screenshot failed GitHub Actions check, then revert cleanly |
+| **Failing GitHub Actions run** | Already occurred on PR #35 (Mypy dict-type failure before fix) | Screenshot `https://github.com/ermish-codes/idea-generator-gonogo/actions/runs/47541917769` |
 | **Green and failing Jenkins run** | Requires live Jenkins controller + `Jenkinsfile` webhook/SCM polling | Run `Jenkinsfile` on Jenkins (once failing e.g. on failed gate/smoke, once green including nightly `eval-job`), screenshot Stage View |
 | **The fine-tuning comparison** | Requires completing 60 human reviews in `jobs/finetune/reviews/review_worksheet.csv` + running `jobs/finetune/finetune_colab.ipynb` on Colab/Kaggle GPU + live hosted API key | Execute notebook cells on T4 GPU, run `evaluate_models.py`, screenshot 3-way table + 1 failure case |
-| **Clean Scouts CronJob (`v0.1.1+`) & live HPA scaling *(optional upgrade)*** | Updated `scouts`/`kb` images published to GHCR by maintainer (`ermish-codes`) or loaded into `kind` | Run CronJob + `kubectl -n idea-validator top pods` / `get hpa -w` under load |
+| **Clean Scouts CronJob (`sha-2e7dd87...`) & live HPA scaling *(optional upgrade)*** | Updated `scouts`/`kb` images are now published to GHCR (`47543111524`) | Run CronJob + `kubectl -n idea-validator top pods` / `get hpa -w` under load |

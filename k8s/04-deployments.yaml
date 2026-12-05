@@ -43,7 +43,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: tools
-          image: ghcr.io/ermish-codes/idea-validator-tools:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-tools:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8005
@@ -133,7 +133,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: scouts
-          image: ghcr.io/ermish-codes/idea-validator-scouts:v0.1.1
+          image: ghcr.io/ermish-codes/idea-validator-scouts:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8004
@@ -207,7 +207,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: kb
-          image: ghcr.io/ermish-codes/idea-validator-kb:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-kb:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8006
@@ -285,7 +285,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: analyst
-          image: ghcr.io/ermish-codes/idea-validator-analyst:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-analyst:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8007
@@ -359,7 +359,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: scorer
-          image: ghcr.io/ermish-codes/idea-validator-scorer:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-scorer:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8010
@@ -440,7 +440,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: verdict
-          image: ghcr.io/ermish-codes/idea-validator-verdict:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-verdict:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8011
@@ -523,7 +523,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: gateway
-          image: ghcr.io/ermish-codes/idea-validator-gateway:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-gateway:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -603,7 +603,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ui
-          image: ghcr.io/ermish-codes/idea-validator-ui:v0.1.0
+          image: ghcr.io/ermish-codes/idea-validator-ui:sha-2e7dd87f59862f8e7ce1bf22a1ae0c89d0f46d41
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
