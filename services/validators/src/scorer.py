@@ -174,7 +174,12 @@ class Scorer:
         user_prompt = _build_user_prompt(
             dimension, rubric, idea_text, profile, features, prompt_evidence
         )
-        output_schema = dict(rubric.get("output_schema", {}))
+        raw_schema = rubric.get("output_schema", {})
+        output_schema: dict[str, Any] = (
+            dict(raw_schema)
+            if isinstance(raw_schema, dict)
+            else {"fields": raw_schema}
+        )
 
         first_error: str | None = None
         last_error: str | None = None

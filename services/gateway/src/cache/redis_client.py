@@ -8,16 +8,17 @@ import os
 from typing import Any
 
 import redis.asyncio as aioredis
-from prometheus_client import Counter
+
+from services._shared.metrics import safe_counter
 
 KEY_PREFIX = "idea_validator:"
 
-CACHE_HITS_TOTAL = Counter(
+CACHE_HITS_TOTAL = safe_counter(
     "cache_hits_total",
     "Total number of cache hits",
     ["cache_type"],
 )
-CACHE_MISSES_TOTAL = Counter(
+CACHE_MISSES_TOTAL = safe_counter(
     "cache_misses_total",
     "Total number of cache misses",
     ["cache_type"],

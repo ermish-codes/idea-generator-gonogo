@@ -11,7 +11,7 @@ import httpx
 import structlog
 from fastapi import FastAPI, HTTPException, Response, status
 from fastapi.responses import JSONResponse
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -21,6 +21,7 @@ if str(_REPO_ROOT) not in sys.path:
 from schemas.dimension_score import Dimension, DimensionScore
 from schemas.evidence import EvidenceItem
 from schemas.profile import StudentProfile
+from services._shared.metrics import safe_counter, safe_histogram
 from services.scorer.src.prompting import (
     build_scoring_messages,
     parse_and_validate_score,
@@ -33,27 +34,27 @@ from services.scorer.src.rubric_loader import (
 
 logger = structlog.get_logger("m10-scorer")
 
-SCORER_REQUESTS_TOTAL = Counter(
+SCORER_REQUESTS_TOTAL = safe_counter(
     "scorer_requests_total",
     "Total M10 /score requests by dimension and outcome",
     ["dimension", "outcome"],
 )
-SCORER_ABSTAINS_TOTAL = Counter(
+SCORER_ABSTAINS_TOTAL = safe_counter(
     "scorer_abstains_total",
     "Total abstentions due to missing evidence or failed validation",
     ["dimension"],
 )
-SCORER_RETRIES_TOTAL = Counter(
+SCORER_RETRIES_TOTAL = safe_counter(
     "scorer_retries_total",
     "Total schema/evidence retries on primary model",
     ["dimension"],
 )
-SCORER_FALLBACKS_TOTAL = Counter(
+SCORER_FALLBACKS_TOTAL = safe_counter(
     "scorer_fallbacks_total",
     "Total fallbacks from fine-tuned model to hosted model",
     ["dimension", "reason"],
 )
-SCORER_LATENCY_SECONDS = Histogram(
+SCORER_LATENCY_SECONDS = safe_histogram(
     "scorer_latency_seconds",
     "Latency of M10 /score calls in seconds",
     ["dimension"],

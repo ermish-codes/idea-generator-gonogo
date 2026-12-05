@@ -16,9 +16,6 @@ from fastapi import FastAPI, HTTPException, Response, status
 from fastapi.middleware.cors import CORSMiddleware
 from prometheus_client import (
     CONTENT_TYPE_LATEST,
-    Counter,
-    Gauge,
-    Histogram,
     generate_latest,
 )
 from pydantic import BaseModel
@@ -34,22 +31,23 @@ if str(_REPO_ROOT) not in sys.path:
 from schemas.evidence import EvidenceItem
 from schemas.profile import StudentProfile
 from schemas.verdict import Verdict
+from services._shared.metrics import safe_counter, safe_gauge, safe_histogram
 from services.orchestrator.src.clients import ServiceClients
 from services.orchestrator.src.events import EventBus
 from services.orchestrator.src.runner import RunManager
 from services.orchestrator.src.state_machine import RunState, WorkflowKind
 
-ORCHESTRATOR_RUNS_TOTAL = Counter(
+ORCHESTRATOR_RUNS_TOTAL = safe_counter(
     "orchestrator_runs_total",
     "Total orchestrator runs by workflow and state",
     ["workflow", "state"],
 )
-ORCHESTRATOR_STEP_LATENCY_SECONDS = Histogram(
+ORCHESTRATOR_STEP_LATENCY_SECONDS = safe_histogram(
     "orchestrator_step_latency_seconds",
     "Step execution latency in seconds",
     ["step"],
 )
-ORCHESTRATOR_ACTIVE_RUNS = Gauge(
+ORCHESTRATOR_ACTIVE_RUNS = safe_gauge(
     "orchestrator_active_runs",
     "Currently active orchestrator runs",
 )

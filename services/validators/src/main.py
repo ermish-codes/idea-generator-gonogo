@@ -9,7 +9,7 @@ from pathlib import Path
 
 import httpx
 from fastapi import FastAPI, Response, status
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -19,19 +19,20 @@ if str(_REPO_ROOT) not in sys.path:
 from schemas.dimension_score import DimensionScore
 from schemas.evidence import EvidenceItem
 from schemas.profile import StudentProfile
+from services._shared.metrics import safe_counter, safe_histogram
 from services.validators.src.llm_adapter import LLMClient, get_client
 from services.validators.src.orchestrator import run_all_scorers_detailed
 
-SCORER_REQUESTS_TOTAL = Counter(
+SCORER_REQUESTS_TOTAL = safe_counter(
     "scorer_requests_total",
     "Total scorer evaluations by dimension and outcome",
     ["dimension", "outcome"],
 )
-SCORER_LATENCY_SECONDS = Histogram(
+SCORER_LATENCY_SECONDS = safe_histogram(
     "scorer_latency_seconds",
     "End-to-end /score latency in seconds",
 )
-SCORER_FALLBACK_TOTAL = Counter(
+SCORER_FALLBACK_TOTAL = safe_counter(
     "scorer_fallback_total",
     "Total fallback LLM invocations",
 )
@@ -81,7 +82,10 @@ async def score_idea(req: ScoreRequest) -> ScoreResponse:
         llm=llm,
     )
     elapsed_sec = time.perf_counter() - start
-    SCORER_LATENCY_SECONDS.observe(elapsed_sec)
+    if getattr(SCORER_LATENCY_SECONDS, "_labelnames", ()):
+        SCORER_LATENCY_SECONDS.labels(dimension="all").observe(elapsed_sec)
+    else:
+        SCORER_LATENCY_SECONDS.observe(elapsed_sec)
 
     for s in scores:
         SCORER_REQUESTS_TOTAL.labels(dimension=s.dimension, outcome="success").inc()

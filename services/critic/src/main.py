@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import FastAPI, Response
-from prometheus_client import CONTENT_TYPE_LATEST, Counter, generate_latest
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from pydantic import BaseModel, Field, model_validator
 
 _REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -15,30 +15,31 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from schemas.evidence import EvidenceItem
+from services._shared.metrics import safe_counter
 from services.critic.src.approval_gate import Action, needs_approval
 from services.critic.src.claim_checker import ClaimVerdict, check_claim
 from services.critic.src.injection_filter import sanitize, sanitize_evidence_items
 from services.critic.src.input_rail import validate_profile_inputs, validate_user_input
 
-CLAIMS_CHECKED_TOTAL = Counter(
+CLAIMS_CHECKED_TOTAL = safe_counter(
     "claims_checked_total",
     "Total claims checked by verdict outcome",
     ["verdict"],
 )
-INJECTIONS_BLOCKED_TOTAL = Counter(
+INJECTIONS_BLOCKED_TOTAL = safe_counter(
     "injections_blocked_total",
     "Total inputs flagged by the prompt-injection filter",
 )
-RAIL_REJECTIONS_TOTAL = Counter(
+RAIL_REJECTIONS_TOTAL = safe_counter(
     "rail_rejections_total",
     "Total input rail rejections by flag",
     ["flag"],
 )
-APPROVALS_REQUESTED_TOTAL = Counter(
+APPROVALS_REQUESTED_TOTAL = safe_counter(
     "approvals_requested_total",
     "Total actions requiring human approval",
 )
-HARD_REJECTS_TOTAL = Counter(
+HARD_REJECTS_TOTAL = safe_counter(
     "hard_rejects_total",
     "Total actions hard-rejected for exceeding 120% budget cap",
 )
