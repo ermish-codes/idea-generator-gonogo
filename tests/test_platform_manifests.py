@@ -98,3 +98,16 @@ def test_github_actions_workflow_valid_and_has_required_gates() -> None:
     assert "ui-component-tests" in jobs
     assert "k8s-manifest-validation" in jobs
     assert "docker-build-and-trivy" in jobs
+
+
+def test_jenkinsfile_covers_all_deployments_on_rollback_and_eval_script_clean() -> None:
+    jf = (REPO_ROOT / "Jenkinsfile").read_text(encoding="utf-8")
+    for svc in ("tools", "scouts", "kb", "analyst", "scorer", "verdict", "gateway", "ui"):
+        assert svc in jf
+    assert "rollout undo" in jf
+    assert "check_eval.sh" in jf
+    assert "smoke_test.sh" in jf
+
+    check_eval = (REPO_ROOT / "scripts" / "check_eval.sh").read_text(encoding="utf-8")
+    assert "delete job" in check_eval
+    assert "REGRESSION DETECTED" in check_eval

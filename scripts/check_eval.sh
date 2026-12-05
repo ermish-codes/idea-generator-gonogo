@@ -4,7 +4,8 @@ set -euo pipefail
 JOB_NAME="${1:-eval-job}"
 NAMESPACE="${2:-idea-validator}"
 
-echo "[eval] Applying Kubernetes evaluation manifest..."
+echo "[eval] Refreshing Kubernetes job/$JOB_NAME in namespace $NAMESPACE..."
+kubectl -n "$NAMESPACE" delete job "$JOB_NAME" --ignore-not-found=true
 kubectl apply -f k8s/05-jobs-cronjobs.yaml
 
 echo "[eval] Waiting for job/$JOB_NAME in namespace $NAMESPACE..."
