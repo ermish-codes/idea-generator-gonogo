@@ -16,6 +16,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from services.scorer.src.main import ModelBackend, app, state
+from services.scorer.src.prompting import parse_and_validate_score
 from services.scorer.src.rubric_loader import list_available_rubrics, load_rubric
 
 
@@ -207,3 +208,85 @@ def test_openai_compat_backend_and_double_failure_abstain(monkeypatch: pytest.Mo
     assert ab_resp.status_code == 200
     assert ab_resp.json()["abstain"] is True
     assert "failed validation" in ab_resp.json()["reason"].lower()
+
+
+def test_mixed_valid_and_invalid_evidence_ids_rejected() -> None:
+    raw_mixed = json.dumps(
+        {
+            "score": 4.0,
+            "confidence": 0.9,
+            "evidence_ids": ["card_hn01#c0", "card_fake99#c0"],
+            "reason": "Mixed valid and fake IDs.",
+        }
+    )
+    with pytest.raises(ValueError, match="disallowed evidence_ids"):
+        parse_and_validate_score(
+            raw_text=raw_mixed,
+            dimension="demand_pain",
+            allowed_evidence_ids={"card_hn01#c0"},
+            rubric_version="demand_pain@v3",
+            model_name="test",
+        )
+
+    raw_empty = json.dumps(
+        {
+            "score": 3.0,
+            "confidence": 0.7,
+            "evidence_ids": [],
+            "reason": "Empty IDs.",
+        }
+    )
+    with pytest.raises(ValueError, match="non-empty evidence_ids"):
+        parse_and_validate_score(
+            raw_text=raw_empty,
+            dimension="demand_pain",
+            allowed_evidence_ids={"card_hn01#c0"},
+            rubric_version="demand_pain@v3",
+            model_name="test",
+        )
+
+
+def test_endpoint_rejects_mixed_ids_and_triggers_retry() -> None:
+    attempts = {"n": 0}
+
+    def handler(_req: httpx.Request) -> httpx.Response:
+        attempts["n"] += 1
+        if attempts["n"] == 1:
+            # Mixes 1 valid ID with 1 disallowed ID -> must reject and retry
+            return httpx.Response(
+                200,
+                json={
+                    "message": {
+                        "content": json.dumps(
+                            {
+                                "score": 4.0,
+                                "confidence": 0.85,
+                                "evidence_ids": ["card_hn01#c0", "fabricated#c0"],
+                                "reason": "Mixed citation.",
+                            }
+                        )
+                    }
+                },
+            )
+        return httpx.Response(
+            200,
+            json={
+                "message": {
+                    "content": json.dumps(
+                        {
+                            "score": 4.0,
+                            "confidence": 0.85,
+                            "evidence_ids": ["card_hn01#c0"],
+                            "reason": "Clean retry citing only [card_hn01#c0].",
+                        }
+                    )
+                }
+            },
+        )
+
+    state.backend = ModelBackend(http_client=httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    client = TestClient(app)
+    resp = client.post("/score", json=_base_payload())
+    assert resp.status_code == 200
+    assert attempts["n"] == 2
+    assert resp.json()["evidence_ids"] == ["card_hn01#c0"]
