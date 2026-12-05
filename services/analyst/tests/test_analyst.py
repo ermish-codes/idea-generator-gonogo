@@ -143,3 +143,56 @@ def test_analyze_persists_niches_stats_and_gaps(analyst_client: TestClient) -> N
     assert analyst_client.get("/health").json() == {"status": "ok"}
     assert analyst_client.get("/ready").json() == {"status": "ready"}
     assert "analyst_runs_total" in analyst_client.get("/metrics").text
+
+
+def test_flat_trend_small_cluster_folding_and_empty_input(analyst_client: TestClient) -> None:
+    # Empty input produces clean empty response without crashing
+    r_empty = analyst_client.post("/analyze", json={"cards": [], "min_cluster_size": 2})
+    assert r_empty.status_code == 200
+    assert r_empty.json() == {"niches": [], "stats": [], "gaps": []}
+
+    # Equal monthly mentions (1/mo) across 3 months without heavy launches -> "flat"
+    # Plus 1 lonely fintech card folds into general-saas when min_cluster_size=2
+    flat_cards: list[dict[str, Any]] = [
+        {
+            "id": f"card_sec_{idx}",
+            "name": f"SecTool{idx}",
+            "summary": "Manual RBAC debugging friction",
+            "problem": "Manual RBAC debugging friction",
+            "customer": "devops",
+            "niche_tags": ["security"],
+            "stage": "unknown",
+            "source": "github",
+            "url": f"https://example.org/sec/{idx}",
+            "published_at": pub,
+            "fetched_at": date.today().isoformat(),
+            "text": "Manual RBAC debugging friction",
+        }
+        for idx, pub in enumerate(["2026-07-10", "2026-08-10", "2026-09-10"], start=1)
+    ]
+    flat_cards.append(
+        {
+            "id": "card_fin_solo",
+            "name": "SoloTax",
+            "summary": "Invoice VAT export",
+            "problem": "Manual tax export",
+            "customer": "freelancers",
+            "niche_tags": ["fintech"],
+            "stage": "unknown",
+            "source": "hackernews",
+            "url": "https://example.org/fin/1",
+            "published_at": None,  # exercises fetched_at fallback
+            "fetched_at": "2026-09-12",
+            "text": "Invoice VAT tax export",
+        }
+    )
+
+    resp = analyst_client.post("/analyze", json={"cards": flat_cards, "min_cluster_size": 2})
+    assert resp.status_code == 200
+    body = resp.json()
+    niches = {n["id"]: n for n in body["niches"]}
+    assert "security" in niches
+    assert niches["security"]["trend_label"] == "flat"
+    assert niches["security"]["trend_slope"] == 0.0
+    assert "general-saas" in niches  # folded lonely fintech card
+    assert niches["general-saas"]["size"] == 1

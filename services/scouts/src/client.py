@@ -32,6 +32,8 @@ class SourceRateLimiter:
             "github": 0.25,
             "reddit": 0.5,
             "producthunt": 0.5,
+            "devto": 0.2,
+            "stackexchange": 0.2,
         }
         self._last_call: dict[str, float] = {}
 

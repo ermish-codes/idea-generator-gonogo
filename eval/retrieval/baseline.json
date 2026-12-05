@@ -4,14 +4,22 @@
   "queries": 25,
   "vector": {
     "recall_at_5": 0.64,
+    "precision_at_5": 0.128,
     "mrr_at_5": 0.5067
   },
   "keyword": {
     "recall_at_5": 0.96,
+    "precision_at_5": 0.232,
     "mrr_at_5": 0.8933
+  },
+  "hybrid_no_rerank": {
+    "recall_at_5": 0.96,
+    "precision_at_5": 0.192,
+    "mrr_at_5": 0.7867
   },
   "hybrid": {
     "recall_at_5": 0.96,
+    "precision_at_5": 0.192,
     "mrr_at_5": 0.8933
   }
 }

@@ -187,6 +187,7 @@ class HybridRetriever:
         date_from: date | None = None,
         date_to: date | None = None,
         mode: str = "hybrid",
+        rerank: bool = True,
     ) -> tuple[list[EvidenceItem], list[float]]:
         """Run hybrid (BM25 + vector + RRF + rerank), vector-only, or keyword-only search."""
         query_tokens = tokenize(query)
@@ -239,11 +240,17 @@ class HybridRetriever:
                     rrf += 1.55 / (25.0 + bm25_rank[cid])
                 if cid in vec_rank:
                     rrf += 0.65 / (60.0 + vec_rank[cid])
-                norm_bm25 = bm25_map.get(cid, 0.0) / max_bm25
-                norm_vec = vec_sim.get(cid, 0.0) / max_vec
-                score = (rrf * 18.0) + (0.60 * norm_bm25) + (0.12 * norm_vec) + self._rerank_bonus(
-                    query, query_tokens, chunk
-                )
+                if rerank:
+                    norm_bm25 = bm25_map.get(cid, 0.0) / max_bm25
+                    norm_vec = vec_sim.get(cid, 0.0) / max_vec
+                    score = (
+                        (rrf * 18.0)
+                        + (0.60 * norm_bm25)
+                        + (0.12 * norm_vec)
+                        + self._rerank_bonus(query, query_tokens, chunk)
+                    )
+                else:
+                    score = rrf * 18.0
             scored.append((cid, score))
 
         scored.sort(key=lambda x: x[1], reverse=True)

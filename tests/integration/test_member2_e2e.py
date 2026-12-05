@@ -31,7 +31,11 @@ from services.scouts.src.main import state as scouts_state
 from services.tools.src.cache import FetchCache
 from services.tools.src.main import app as tools_app
 from services.tools.src.main import state as tools_state
-from services.tools.src.policy import RobotsCache, SlidingWindowRateLimiter, load_allowlist_config
+from services.tools.src.policy import (
+    RobotsCache,
+    SlidingWindowRateLimiter,
+    load_allowlist_config,
+)
 
 
 class _SyncAsAsyncSession:
