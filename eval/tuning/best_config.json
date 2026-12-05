@@ -1,0 +1,8082 @@
+{
+  "generated_at": "2026-12-05T10:49:22.336497+00:00",
+  "n_ideas": 5,
+  "baseline": {
+    "weights": "portfolio",
+    "T_go": 70.0,
+    "T_no": 50.0,
+    "floor": 1.5,
+    "agreement": 0.6,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 1,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 0,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 1
+      }
+    },
+    "false_positive_go": 0,
+    "false_negative_go": 0,
+    "missed_go_ids": [],
+    "wrong_go_ids": []
+  },
+  "best": {
+    "weights": "portfolio",
+    "T_go": 60.0,
+    "T_no": 40.0,
+    "floor": 1.0,
+    "agreement": 1.0,
+    "confusion_matrix": {
+      "GO": {
+        "GO": 2,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "PIVOT": {
+        "GO": 0,
+        "PIVOT": 1,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "NO-GO": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 1,
+        "INSUFFICIENT_EVIDENCE": 0
+      },
+      "INSUFFICIENT_EVIDENCE": {
+        "GO": 0,
+        "PIVOT": 0,
+        "NO-GO": 0,
+        "INSUFFICIENT_EVIDENCE": 1
+      }
+    },
+    "false_positive_go": 0,
+    "false_negative_go": 0,
+    "missed_go_ids": [],
+    "wrong_go_ids": [],
+    "rationale": "Higher agreement (1.0000 vs 0.6000) with preserves false_positive_go=0; T_go=60.0, T_no=40.0, floor=1.0 under preset 'portfolio'."
+  },
+  "grid_results": [
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 1.0,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 60.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.0,
+      "agreement": 0.8,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 65.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 2,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 40.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 45.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 50.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 1.5,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 55.0,
+      "floor": 2.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.0,
+      "agreement": 0.6,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 70.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 75.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 1.5,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "course_project",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "portfolio",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    },
+    {
+      "weights": "startup",
+      "T_go": 80.0,
+      "T_no": 60.0,
+      "floor": 2.0,
+      "agreement": 0.4,
+      "confusion_matrix": {
+        "GO": {
+          "GO": 1,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "PIVOT": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 1,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "NO-GO": {
+          "GO": 0,
+          "PIVOT": 1,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 0
+        },
+        "INSUFFICIENT_EVIDENCE": {
+          "GO": 0,
+          "PIVOT": 0,
+          "NO-GO": 0,
+          "INSUFFICIENT_EVIDENCE": 1
+        }
+      },
+      "false_positive_go": 0,
+      "false_negative_go": 0,
+      "missed_go_ids": [],
+      "wrong_go_ids": []
+    }
+  ],
+  "recommendation": {
+    "action": "update_config",
+    "config_changes": {
+      "thresholds.T_go": 60.0,
+      "thresholds.T_no": 40.0,
+      "thresholds.floor": 1.0
+    },
+    "expected_agreement_gain": 0.4
+  }
+}
