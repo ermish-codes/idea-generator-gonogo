@@ -237,6 +237,15 @@ services:
       timeout: 3s
       retries: 3
 
+  ollama:
+    image: ollama/ollama:0.5.12
+    profiles: ["llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
 volumes:
   pg_data:
   qdrant_data:
+  ollama_data:
