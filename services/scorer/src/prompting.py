@@ -71,7 +71,11 @@ def parse_and_validate_score(
     model_name: str,
     features: dict[str, Any] | None = None,
 ) -> DimensionScore:
-    """Extract JSON from model text and validate against DimensionScore + real evidence_ids."""
+    """Extract JSON from model text and validate against DimensionScore + allowed evidence_ids.
+
+    Note: Checks syntactic membership of every cited ID in allowed_evidence_ids;
+    semantic relevance of evidence to the score still requires human or downstream review.
+    """
     cleaned = raw_text.strip()
     match = _JSON_BLOCK_RE.search(cleaned)
     if not match:
@@ -85,17 +89,26 @@ def parse_and_validate_score(
     if not isinstance(parsed, dict):
         raise TypeError("Parsed JSON is not an object")
 
-    cited = [str(eid) for eid in (parsed.get("evidence_ids") or [])]
-    valid_cited = [eid for eid in cited if eid in allowed_evidence_ids]
-    if not valid_cited:
-        raise ValueError("Model cited no valid evidence_ids from retrieved evidence")
+    raw_evidence = parsed.get("evidence_ids")
+    if not isinstance(raw_evidence, list) or not raw_evidence:
+        raise ValueError("Model must return a non-empty evidence_ids list")
+
+    cited = [str(eid).strip() for eid in raw_evidence if str(eid).strip()]
+    if not cited:
+        raise ValueError("Model returned empty or blank evidence_ids")
+
+    invalid_ids = [eid for eid in cited if eid not in allowed_evidence_ids]
+    if invalid_ids:
+        raise ValueError(
+            f"Model cited disallowed evidence_ids not in provided evidence: {invalid_ids}"
+        )
 
     try:
         return DimensionScore(
             dimension=dimension,
             score=float(parsed["score"]),
             confidence=float(parsed["confidence"]),
-            evidence_ids=valid_cited,
+            evidence_ids=cited,
             features=features or {},
             reason=str(parsed.get("reason") or "Evidence-backed score."),
             rubric_version=rubric_version,

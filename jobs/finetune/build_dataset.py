@@ -404,15 +404,19 @@ def _build_retriever(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> HybridRetri
 
 
 def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[str, Any]]:
-    """Build >=360 JSONL examples across all 6 dimensions and 0-5 levels (>=72 hand-checked)."""
+    """Build >=360 JSONL examples across all 6 dimensions and 0-5 levels.
+
+    NOTE: Generated calibration and scenario rows default to human_reviewed=False and
+    review_status='pending'. Never mark generated rows as human-reviewed automatically.
+    """
     eval_ids, eval_titles = _load_eval_titles_and_ids()
     retriever = _build_retriever(snapshot_path)
     rubrics = {dim: _load_rubric_safe(dim) for dim in ALL_DIMENSIONS}
 
     examples: list[dict[str, Any]] = []
 
-    # 1) 72 rubric-calibrated examples (12 per dimension = 2 per score level 0..5),
-    # pulling diverse dimension-relevant KB chunks so hand-checked rows span distinct cards.
+    # 1) 72 synthetic calibration examples (12 per dimension = 2 per score level 0..5),
+    # pulling diverse dimension-relevant KB chunks so rows span distinct cards.
     _dim_queries: dict[str, str] = {
         "demand_pain": "flaky CI pipeline manual debugging waste hours developer pain",
         "competition": "open source alternative log viewer webhooks dashboard",
@@ -436,15 +440,23 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
         dim_hits = hc_by_dim[dim]
         for variant_idx in range(2):
             for score_val, rationale, feats in templates:
-                idea_id = f"ft_hc_{dim}_{score_val}_{variant_idx}"
+                idea_id = f"ft_cal_{dim}_{score_val}_{variant_idx}"
                 assert idea_id not in eval_ids
                 offset = (score_val + variant_idx * 6) % max(1, len(dim_hits))
                 rotated = dim_hits[offset:] + dim_hits[:offset]
                 selected = rotated[:2] if score_val > 0 else rotated[:1]
                 cited_ids = [item.evidence_id for item in selected]
+                evidence_quotes = [
+                    {
+                        "evidence_id": item.evidence_id,
+                        "source": item.source,
+                        "quote": item.quote,
+                    }
+                    for item in selected
+                ]
                 goal = cast(Any, ("portfolio", "startup", "course_project")[(score_val + variant_idx) % 3])
                 profile = StudentProfile(
-                    user_id="ft_hc_student",
+                    user_id="ft_cal_student",
                     skills=["python", "docker", "postgres", "typescript"],
                     hours_per_week=max(6, 6 + score_val * 2),
                     weeks_available=max(4, 4 + score_val * 2),
@@ -453,9 +465,10 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
                     goal=goal,
                     interests=["devtools", "architecture"],
                 )
+                anchor_text = rubric.anchors.get(score_val, "")
                 idea_summary = (
-                    f"Hand-checked calibration scenario ({dim}={score_val}, v{variant_idx + 1}): "
-                    f"Project calibrated for anchor '{rubric.anchors.get(score_val, '')}'"
+                    f"Synthetic calibration scenario ({dim}={score_val}, v{variant_idx + 1}): "
+                    f"Project calibrated for anchor '{anchor_text}'"
                 )
                 messages = build_scoring_messages(
                     dimension=dim,
@@ -474,13 +487,20 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
                 completion_str = json.dumps(completion_obj, ensure_ascii=False)
                 examples.append(
                     {
-                        "example_id": f"ex_hc_{dim}_{score_val}_{variant_idx}",
+                        "example_id": f"ex_cal_{dim}_{score_val}_{variant_idx}",
                         "idea_id": idea_id,
                         "dimension": dim,
                         "score_level": score_val,
                         "rubric_version": rubric.rubric_version,
-                        "hand_checked": True,
-                        "checked_by": "uswa",
+                        "rubric_anchor": anchor_text,
+                        "idea_text": idea_summary,
+                        "evidence_quotes": evidence_quotes,
+                        "example_origin": "synthetic_calibration",
+                        "human_reviewed": False,
+                        "review_status": "pending",
+                        "reviewer": None,
+                        "reviewed_at": None,
+                        "review_notes": None,
                         "allowed_evidence_ids": cited_ids,
                         "features": feats,
                         "messages": [*messages, {"role": "assistant", "content": completion_str}],
@@ -503,7 +523,16 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
         norm_title = sc["title"].strip().lower()
         assert norm_title not in eval_titles, f"Overlap with eval set: {sc['title']}"
         ev_items = ev_by_scenario[sc["idea_id"]]
-        cited_ids = [item.evidence_id for item in ev_items[:2]]
+        cited_items = ev_items[:2]
+        cited_ids = [item.evidence_id for item in cited_items]
+        evidence_quotes = [
+            {
+                "evidence_id": item.evidence_id,
+                "source": item.source,
+                "quote": item.quote,
+            }
+            for item in cited_items
+        ]
 
         for v in _PROFILE_VARIANTS:
             variant_idea_id = f"{sc['idea_id']}__{v['suffix']}"
@@ -561,8 +590,15 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
                         "dimension": dim,
                         "score_level": raw_score,
                         "rubric_version": rubric.rubric_version,
-                        "hand_checked": False,
-                        "checked_by": None,
+                        "rubric_anchor": anchor_desc,
+                        "idea_text": idea_summary,
+                        "evidence_quotes": evidence_quotes,
+                        "example_origin": "synthetic_scenario",
+                        "human_reviewed": False,
+                        "review_status": "pending",
+                        "reviewer": None,
+                        "reviewed_at": None,
+                        "review_notes": None,
                         "allowed_evidence_ids": [item.evidence_id for item in ev_items],
                         "features": feats,
                         "messages": [*messages, {"role": "assistant", "content": completion_str}],
@@ -621,7 +657,10 @@ def build_and_save_dataset(
     write_jsonl(target_dir / "train.jsonl", train_rows)
     write_jsonl(target_dir / "val.jsonl", val_rows)
 
-    hand_checked_count = sum(1 for e in examples if e["hand_checked"])
+    human_reviewed_count = sum(1 for e in examples if e.get("human_reviewed") is True)
+    synthetic_calibration_count = sum(
+        1 for e in examples if e.get("example_origin") == "synthetic_calibration"
+    )
     dims_present = sorted({str(e["dimension"]) for e in examples})
     levels_present = sorted({int(e["score_level"]) for e in examples})
 
@@ -630,7 +669,8 @@ def build_and_save_dataset(
         "train_examples": len(train_rows),
         "val_examples": len(val_rows),
         "unique_ideas": len({str(e["idea_id"]) for e in examples}),
-        "hand_checked_count": hand_checked_count,
+        "synthetic_calibration_count": synthetic_calibration_count,
+        "human_reviewed_count": human_reviewed_count,
         "dimensions": dims_present,
         "score_levels": levels_present,
         "out_dir": str(target_dir),

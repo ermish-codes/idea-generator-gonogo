@@ -1,55 +1,102 @@
 {
-  "total_examples": 432,
-  "train_examples": 361,
-  "val_examples": 71,
-  "unique_ideas": 132,
-  "train_idea_count": 106,
-  "val_idea_count": 26,
-  "val_idea_share": 0.197,
-  "train_val_idea_overlap_count": 0,
-  "eval_set_idea_overlap_count": 0,
-  "hand_checked_count": 72,
-  "hand_checked_unique_cards_cited": 70,
-  "dimensions_covered": [
-    "competition",
-    "demand_pain",
-    "differentiation",
-    "feasibility",
-    "learning",
-    "risk"
-  ],
-  "dimension_counts": {
-    "competition": 72,
-    "demand_pain": 72,
-    "differentiation": 72,
-    "feasibility": 72,
-    "learning": 72,
-    "risk": 72
+  "dataset_size_compliance": {
+    "required_minimum": 300,
+    "total_examples": 432,
+    "train_examples": 361,
+    "val_examples": 71,
+    "unique_ideas": 132,
+    "compliant": true
   },
-  "score_levels_covered": [
-    0,
-    1,
-    2,
-    3,
-    4,
-    5
-  ],
-  "score_level_counts": {
-    "0": 46,
-    "1": 55,
-    "2": 61,
-    "3": 82,
-    "4": 126,
-    "5": 62
+  "human_review_compliance": {
+    "required_minimum": 60,
+    "genuine_human_reviewed_count": 0,
+    "status_breakdown": {
+      "approved": 0,
+      "pending": 432,
+      "rejected": 0,
+      "needs_correction": 0
+    },
+    "example_origins": {
+      "synthetic_calibration": 72,
+      "synthetic_scenario": 360
+    },
+    "synthetic_calibration_count": 72,
+    "synthetic_scenario_count": 360,
+    "metadata_integrity_errors_count": 0,
+    "metadata_integrity_errors": [],
+    "compliant": false
   },
-  "dimension_score_cells_covered": 36,
-  "rubric_versions_used": [
-    "competition@v1",
-    "demand_pain@v3",
-    "differentiation@v1",
-    "feasibility@v3",
-    "learning@v3",
-    "risk@v3"
-  ],
-  "notes": "All 6 dimensions load from official YAML files in rubrics/*.yaml. 72 hand_checked=True examples are rubric-anchored calibration items authored/verified by Member B; live GPU QLoRA training remains to be run on Colab/Kaggle T4 GPU."
+  "rubric_coverage": {
+    "dimensions_covered": [
+      "competition",
+      "demand_pain",
+      "differentiation",
+      "feasibility",
+      "learning",
+      "risk"
+    ],
+    "dimension_counts": {
+      "competition": 72,
+      "demand_pain": 72,
+      "differentiation": 72,
+      "feasibility": 72,
+      "learning": 72,
+      "risk": 72
+    },
+    "score_levels_covered": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "score_level_counts": {
+      "0": 46,
+      "1": 55,
+      "2": 61,
+      "3": 82,
+      "4": 126,
+      "5": 62
+    },
+    "dimension_score_cells_covered": 36,
+    "rubric_versions_used": [
+      "competition@v1",
+      "demand_pain@v3",
+      "differentiation@v1",
+      "feasibility@v3",
+      "learning@v3",
+      "risk@v3"
+    ],
+    "compliant": true
+  },
+  "split_isolation": {
+    "train_idea_count": 106,
+    "val_idea_count": 26,
+    "val_idea_share": 0.197,
+    "train_val_idea_overlap_count": 0,
+    "eval_set_idea_overlap_count": 0,
+    "compliant": true
+  },
+  "evidence_id_validity": {
+    "invalid_evidence_rows": 0,
+    "empty_evidence_rows": 0,
+    "compliant": true,
+    "note": "Syntactic evidence_id allow-list membership only; semantic relevance requires human review."
+  },
+  "quality_screening_summary": {
+    "flagged_examples_count": 162,
+    "flag_counts": {
+      "GENERIC_SYNTHETIC_SCENARIO": 72,
+      "LOW_EVIDENCE_OVERLAP": 134,
+      "RATIONALE_SCORE_MISMATCH": 28,
+      "ZERO_SCORE_WITH_POSITIVE_EVIDENCE": 22
+    }
+  },
+  "model_training_status": {
+    "status": "pending",
+    "training_artifact_present": false,
+    "note": "GPU training via train_lora.py / finetune_colab.ipynb has not been executed locally (no GPU)."
+  },
+  "overall_dataset_and_review_compliance": false
 }
