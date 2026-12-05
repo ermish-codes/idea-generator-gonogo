@@ -29,12 +29,12 @@ class VectorStore:
     def __init__(
         self,
         qdrant_url: str | None = None,
-        collection_name: str = "idea_chunks",
+        collection_name: str | None = None,
     ) -> None:
         self.qdrant_url = (
             qdrant_url if qdrant_url is not None else os.getenv("QDRANT_URL", "")
         ).rstrip("/")
-        self.collection_name = collection_name
+        self.collection_name = collection_name or os.getenv("QDRANT_COLLECTION") or "idea_chunks"
         self._memory: dict[str, tuple[list[float], dict[str, Any]]] = {}
         self._collection_ready = False
 
