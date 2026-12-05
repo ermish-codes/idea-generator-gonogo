@@ -6,6 +6,8 @@ import argparse
 import asyncio
 import json
 import sys
+import time
+from datetime import UTC, datetime
 from pathlib import Path
 
 import structlog
@@ -54,10 +56,13 @@ class ScoutRequest(BaseModel):
 
 
 class ScoutResponse(BaseModel):
-    """Collected IdeaCards and non-fatal source errors."""
+    """Collected IdeaCards, telemetry, and non-fatal source errors."""
 
     cards: list[IdeaCard]
     fetched: int
+    sources: list[str] = Field(default_factory=list)
+    collected_at: str = Field(default_factory=lambda: datetime.now(UTC).isoformat())
+    duration_ms: float = 0.0
     errors: list[str] = Field(default_factory=list)
 
 
@@ -90,6 +95,7 @@ async def run_scout(
     all_cards: list[IdeaCard] = []
     all_errors: list[str] = []
     per_source_limit = max(1, limit // len(sources)) if source == "all" else limit
+    t0 = time.perf_counter()
 
     for src in sources:
         fn = CONNECTORS.get(src)
@@ -109,7 +115,15 @@ async def run_scout(
         all_cards.extend(cards)
         all_errors.extend(errors)
 
-    return ScoutResponse(cards=all_cards, fetched=len(all_cards), errors=all_errors)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
+    return ScoutResponse(
+        cards=all_cards,
+        fetched=len(all_cards),
+        sources=sources,
+        collected_at=datetime.now(UTC).isoformat(),
+        duration_ms=elapsed_ms,
+        errors=all_errors,
+    )
 
 
 @app.post("/scout", response_model=ScoutResponse)
@@ -153,7 +167,17 @@ def main(argv: list[str] | None = None) -> int:
             for card in result.cards:
                 fh.write(card.model_dump_json() + "\n")
     else:
-        print(json.dumps({"fetched": result.fetched, "errors": result.errors}))
+        print(
+            json.dumps(
+                {
+                    "sources": result.sources,
+                    "collected_at": result.collected_at,
+                    "duration_ms": result.duration_ms,
+                    "fetched": result.fetched,
+                    "errors": result.errors,
+                }
+            )
+        )
     return 0 if (result.fetched > 0 or not result.errors) else 1
 
 

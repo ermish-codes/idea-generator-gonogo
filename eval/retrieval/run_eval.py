@@ -51,8 +51,10 @@ async def evaluate_mode(
     queries: list[dict[str, Any]],
     mode: str,
     k: int = 5,
+    rerank: bool = True,
 ) -> dict[str, float]:
     hits_at_k = 0
+    precision_sum = 0.0
     mrr_sum = 0.0
     for q in queries:
         filters = q.get("filters") or {}
@@ -62,11 +64,14 @@ async def evaluate_mode(
             source=filters.get("source"),
             niche=filters.get("niche"),
             mode=mode,
+            rerank=rerank,
         )
         retrieved_cards = [it.card_id for it in items]
         relevant = set(q["relevant_card_ids"])
-        if any(cid in relevant for cid in retrieved_cards):
+        matched = sum(1 for cid in retrieved_cards if cid in relevant)
+        if matched > 0:
             hits_at_k += 1
+        precision_sum += matched / max(1, len(retrieved_cards))
         for rank, cid in enumerate(retrieved_cards, start=1):
             if cid in relevant:
                 mrr_sum += 1.0 / rank
@@ -75,6 +80,7 @@ async def evaluate_mode(
     total = max(1, len(queries))
     return {
         f"recall_at_{k}": round(hits_at_k / total, 4),
+        f"precision_at_{k}": round(precision_sum / total, 4),
         f"mrr_at_{k}": round(mrr_sum / total, 4),
         "queries": float(len(queries)),
     }
@@ -88,9 +94,10 @@ def run_all_modes() -> dict[str, Any]:
         return {
             "corpus_cards": len(load_snapshot_cards()),
             "corpus_chunks": len(retriever._chunks),
-            "vector": await evaluate_mode(retriever, queries, "vector", k=5),
-            "keyword": await evaluate_mode(retriever, queries, "keyword", k=5),
-            "hybrid": await evaluate_mode(retriever, queries, "hybrid", k=5),
+            "vector": await evaluate_mode(retriever, queries, "vector", k=5, rerank=False),
+            "keyword": await evaluate_mode(retriever, queries, "keyword", k=5, rerank=False),
+            "hybrid_no_rerank": await evaluate_mode(retriever, queries, "hybrid", k=5, rerank=False),
+            "hybrid": await evaluate_mode(retriever, queries, "hybrid", k=5, rerank=True),
         }
 
     return asyncio.run(_eval())

@@ -188,3 +188,26 @@ def test_coverage_and_card_lookup_and_probes(kb_client: TestClient) -> None:
     assert kb_client.get("/health").json() == {"status": "ok"}
     assert kb_client.get("/ready").json() == {"status": "ready"}
     assert "kb_search_requests_total" in kb_client.get("/metrics").text
+
+
+def test_vector_store_collection_env_and_rerank_toggle(
+    kb_client: TestClient,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    import asyncio
+
+    from services.kb.src.vector_store import VectorStore
+
+    monkeypatch.setenv("QDRANT_COLLECTION", "idea_cards")
+    vs = VectorStore(qdrant_url="")
+    assert vs.collection_name == "idea_cards"
+
+    kb_client.post("/cards/upsert", json={"cards": _sample_cards()})
+    items_no_rerank, _ = asyncio.run(
+        state.retriever.search("Playwright CI flaky", top_k=3, mode="hybrid", rerank=False)
+    )
+    items_reranked, _ = asyncio.run(
+        state.retriever.search("Playwright CI flaky", top_k=3, mode="hybrid", rerank=True)
+    )
+    assert items_no_rerank and items_reranked
+    assert items_reranked[0].card_id == "card_ci01"

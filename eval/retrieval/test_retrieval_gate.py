@@ -24,4 +24,8 @@ def test_hybrid_retrieval_meets_measured_baseline() -> None:
     assert results["hybrid"]["mrr_at_5"] >= baseline["hybrid"]["mrr_at_5"], (
         f"Hybrid MRR@5 regressed: {results['hybrid']['mrr_at_5']} < {baseline['hybrid']['mrr_at_5']}"
     )
+    assert results["hybrid"]["precision_at_5"] >= baseline["hybrid"]["precision_at_5"], (
+        f"Hybrid Precision@5 regressed: {results['hybrid']['precision_at_5']} < {baseline['hybrid']['precision_at_5']}"
+    )
+    assert results["hybrid"]["mrr_at_5"] >= results["hybrid_no_rerank"]["mrr_at_5"]
     assert results["hybrid"]["recall_at_5"] >= results["vector"]["recall_at_5"]

@@ -7,6 +7,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
+import pytest
 from sqlalchemy import Engine, create_engine, event
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
@@ -15,8 +16,12 @@ _REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
-from jobs.ingestion.ingest import DEFAULT_SNAPSHOT_PATH, load_snapshot_cards
-from services.kb.src.db import KBBase
+from jobs.ingestion.ingest import (
+    DEFAULT_SNAPSHOT_PATH,
+    fetch_live_cards_from_scouts,
+    load_snapshot_cards,
+)
+from services.kb.src.db import CardRecord, ChunkRecord, IngestionRunRecord, KBBase
 from services.kb.src.main import state, upsert_cards_into_kb
 
 
@@ -75,5 +80,52 @@ def test_ingestion_is_repeatable_without_duplicates() -> None:
     assert dropped1 == 0
     assert added2 == 0
     assert dropped2 == len(cards)
+
+    # Verify DB metadata consistency, chunk-to-card traceability, and ingestion_runs rows
+    from sqlalchemy import select
+
+    with factory() as verify_sess:
+        db_cards = verify_sess.execute(select(CardRecord)).scalars().all()
+        db_chunks = verify_sess.execute(select(ChunkRecord)).scalars().all()
+        db_runs = verify_sess.execute(select(IngestionRunRecord)).scalars().all()
+
+        assert len(db_cards) == len(cards)
+        assert len(db_chunks) >= len(cards)
+        card_ids = {c.id for c in db_cards}
+        for ch in db_chunks:
+            assert ch.card_id in card_ids
+            assert ch.chunk_id.startswith(f"{ch.card_id}#c")
+        assert len(db_runs) == 2
+        runs_by_id = {r.run_id: r for r in db_runs}
+        assert runs_by_id["run_1"].added == len(cards)
+        assert runs_by_id["run_1"].dropped == 0
+        assert runs_by_id["run_2"].added == 0
+        assert runs_by_id["run_2"].dropped == len(cards)
+
     KBBase.metadata.drop_all(engine)
     engine.dispose()
+
+
+def test_live_scouts_fetch_helper(monkeypatch: pytest.MonkeyPatch) -> None:
+    import json
+    from datetime import date
+
+    import httpx
+
+    cards = load_snapshot_cards(DEFAULT_SNAPSHOT_PATH)[:3]
+    payload_cards = [json.loads(c.model_dump_json()) for c in cards]
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        assert req.url.path == "/scout"
+        return httpx.Response(200, json={"cards": payload_cards, "fetched": len(payload_cards), "errors": []})
+
+    orig_client = httpx.AsyncClient
+
+    def _patched_client(*args: Any, **kwargs: Any) -> httpx.AsyncClient:
+        kwargs["transport"] = httpx.MockTransport(handler)
+        return orig_client(*args, **kwargs)
+
+    monkeypatch.setattr(httpx, "AsyncClient", _patched_client)
+    collected = asyncio.run(fetch_live_cards_from_scouts("http://scouts:8004", ["hackernews"], limit_per_source=3))
+    assert len(collected) == 3
+    assert all(c.fetched_at <= date.today() for c in collected)
