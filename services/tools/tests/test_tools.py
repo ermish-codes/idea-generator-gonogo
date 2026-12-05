@@ -20,6 +20,7 @@ from services.tools.src.policy import (
     DomainRule,
     RobotsCache,
     SlidingWindowRateLimiter,
+    load_allowlist_config,
 )
 from services.tools.src.sanitiser import sanitise_content
 
@@ -161,3 +162,78 @@ def test_sanitiser_variants(payload: str) -> None:
     res = sanitise_content(f"<p>Normal text. {payload}</p>")
     assert res.injection_detected is True
     assert "Normal text." in res.text
+
+
+def test_blocks_rfc1918_and_handles_upstream_timeout(monkeypatch: pytest.MonkeyPatch) -> None:
+    def timeout_handler(req: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("upstream timed out", request=req)
+
+    _reset_state(httpx.MockTransport(timeout_handler))
+    client = TestClient(app)
+
+    for private_url in [
+        "http://10.0.0.1/internal",
+        "http://172.16.0.1/metrics",
+        "http://192.168.1.1/router",
+    ]:
+        r = client.post("/fetch", json={"url": private_url, "source": "test", "purpose": "ssrf"})
+        assert r.status_code == 403
+
+    r_timeout = client.post(
+        "/fetch",
+        json={"url": "https://hacker-news.firebaseio.com/v0/item/99.json", "source": "hackernews", "purpose": "scout"},
+    )
+    assert r_timeout.status_code == 502
+    assert "Upstream fetch error" in r_timeout.json()["detail"]
+
+
+def test_bypass_cache_and_non_200_not_cached_and_ready_503(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = {"n": 0}
+
+    def handler(_req: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(500, text="server error")
+        return httpx.Response(200, text=f"fresh-{calls['n']}")
+
+    _reset_state(httpx.MockTransport(handler), rpm=10)
+    client = TestClient(app)
+
+    # Non-200 response must not populate cache
+    r_err = client.post(
+        "/fetch",
+        json={"url": "https://hacker-news.firebaseio.com/v0/item/77.json", "source": "hackernews", "purpose": "scout"},
+    )
+    assert r_err.status_code == 200
+    assert r_err.json()["status_code"] == 500
+    assert r_err.json()["cache_hit"] is False
+
+    r_ok = client.post(
+        "/fetch",
+        json={"url": "https://hacker-news.firebaseio.com/v0/item/77.json", "source": "hackernews", "purpose": "scout"},
+    )
+    assert r_ok.json()["status_code"] == 200
+    assert r_ok.json()["cache_hit"] is False
+    assert calls["n"] == 2
+
+    # bypass_cache skips cached entry and fetches again
+    r_bypass = client.post(
+        "/fetch",
+        json={
+            "url": "https://hacker-news.firebaseio.com/v0/item/77.json",
+            "source": "hackernews",
+            "purpose": "scout",
+            "bypass_cache": True,
+        },
+    )
+    assert r_bypass.json()["cache_hit"] is False
+    assert calls["n"] == 3
+
+    # TOOLS_EXTRA_DOMAINS extends allowlist dynamically
+    monkeypatch.setenv("TOOLS_EXTRA_DOMAINS", "custom-api.example.org")
+    cfg = load_allowlist_config()
+    assert "custom-api.example.org" in cfg.allowed_domains
+
+    # Empty allowlist triggers 503 on /ready
+    state.config = AllowlistConfig("ua", 60, 60, 5.0, allowed_domains={})
+    assert client.get("/ready").status_code == 503
