@@ -7,17 +7,3 @@ norecursedirs = ".venv node_modules __pycache__ .git traces eval/results .mypy_c
 [tool.coverage.run]
 source = ["services", "jobs"]
 omit = ["*/tests/*", "*/migrations/*", "*/__init__.py"]
-
-[tool.ruff]
-line-length = 120
-target-version = "py312"
-
-[tool.ruff.lint]
-select = ["E", "F", "I", "UP", "B"]
-ignore = ["E501"]
-
-[tool.mypy]
-python_version = "3.12"
-strict = true
-ignore_missing_imports = true
-explicit_package_bases = true
