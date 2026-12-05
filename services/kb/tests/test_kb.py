@@ -211,3 +211,28 @@ def test_vector_store_collection_env_and_rerank_toggle(
     )
     assert items_no_rerank and items_reranked
     assert items_reranked[0].card_id == "card_ci01"
+
+
+def test_search_rejects_empty_and_irrelevant_queries_without_fallback(kb_client: TestClient) -> None:
+    import asyncio
+
+    kb_client.post("/cards/upsert", json={"cards": _sample_cards()})
+
+    # Empty / punctuation-only query must return [] instead of arbitrary fallback chunks
+    empty_items, empty_scores = asyncio.run(state.retriever.search("   !!!   ", top_k=3, mode="hybrid"))
+    assert empty_items == []
+    assert empty_scores == []
+
+    # Unrelated query with no lexical/vector match must be rejected cleanly
+    unmatched_items, unmatched_scores = asyncio.run(
+        state.retriever.search("xylophone quantum sourdough", top_k=3, mode="hybrid")
+    )
+    assert unmatched_items == []
+    assert unmatched_scores == []
+
+    # Strict min_score rejects weak matches
+    weak_items, weak_scores = asyncio.run(
+        state.retriever.search("Playwright", top_k=3, mode="hybrid", min_score=999.0)
+    )
+    assert weak_items == []
+    assert weak_scores == []
