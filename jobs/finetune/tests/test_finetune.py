@@ -429,3 +429,24 @@ def test_evaluate_predictions_separates_http_errors_and_labels_estimated_costs()
     )
     assert "## Failure Cases Where Fine-Tuning Did Not Help" in report_md
     assert "ex1" in report_md
+
+
+def test_build_dataset_uses_dimension_specific_queries_and_fixed_scenario_queries(tmp_path: Path) -> None:
+    from jobs.finetune.build_dataset import _IDEA_SCENARIOS
+
+    by_id = {sc["idea_id"]: sc for sc in _IDEA_SCENARIOS}
+    assert "url shortener" in by_id["ft_idea_13"]["query"].lower()
+    assert "api gateway" not in by_id["ft_idea_13"]["query"].lower()
+    assert "crypto" in by_id["ft_idea_15"]["query"].lower()
+
+    build_and_save_dataset(out_dir=tmp_path, seed=42)
+    rows = [json.loads(line) for line in (tmp_path / "dataset_full.jsonl").read_text(encoding="utf-8").splitlines()]
+    # Verify scenario examples for the same idea_id+variant retrieve dimension-specific evidence across dimensions
+    first_scenario_idea = next(r["idea_id"] for r in rows if r["example_origin"] == "synthetic_scenario")
+    sample_dims = {
+        r["dimension"]: tuple(r["gold"]["evidence_ids"])
+        for r in rows
+        if r["idea_id"] == first_scenario_idea
+    }
+    assert sorted(sample_dims.keys()) == sorted(ALL_DIMENSIONS)
+    assert len(set(sample_dims.values())) >= 2
