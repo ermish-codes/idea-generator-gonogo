@@ -16,6 +16,7 @@ if str(_REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(_REPO_ROOT))
 
 from services.scorer.src.main import ModelBackend, app, state
+from services.scorer.src.rubric_loader import list_available_rubrics, load_rubric
 
 
 def _base_payload(with_evidence: bool = True) -> dict:
@@ -151,3 +152,58 @@ def test_fallback_to_hosted_after_hallucinated_evidence_id(monkeypatch: pytest.M
     assert client.get("/health").json() == {"status": "ok"}
     assert client.get("/ready").json()["status"] == "ready"
     assert "scorer_fallbacks_total" in client.get("/metrics").text
+
+
+def test_all_six_official_rubrics_load() -> None:
+    dims = list_available_rubrics()
+    for required in ("demand_pain", "competition", "differentiation", "feasibility", "risk", "learning"):
+        assert required in dims
+        spec = load_rubric(required)
+        assert set(spec.anchors.keys()) == {0, 1, 2, 3, 4, 5}
+        assert spec.rubric_version.startswith(f"{required}@v")
+
+
+def test_openai_compat_backend_and_double_failure_abstain(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("SCORER_BACKEND", "openai_compat")
+    monkeypatch.setenv("LOCAL_MODEL_URL", "http://local-vllm:8080/v1")
+    monkeypatch.setenv("SCORER_MODEL_NAME", "scorer-q4")
+
+    def compat_ok(req: httpx.Request) -> httpx.Response:
+        assert "/v1/chat/completions" in str(req.url)
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "score": 3.0,
+                                    "confidence": 0.78,
+                                    "evidence_ids": ["card_hn01#c0"],
+                                    "reason": "OpenAI-compat response citing [card_hn01#c0].",
+                                }
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    state.backend = ModelBackend(http_client=httpx.AsyncClient(transport=httpx.MockTransport(compat_ok)))
+    client = TestClient(app)
+    ok_resp = client.post("/score", json=_base_payload())
+    assert ok_resp.status_code == 200
+    assert ok_resp.json()["model"] == "scorer-q4"
+
+    # Both local and hosted fail -> returns clean abstain=True (never crashes 500)
+    monkeypatch.setenv("HOSTED_LLM_API_KEY", "")
+
+    def all_fail(_req: httpx.Request) -> httpx.Response:
+        return httpx.Response(503, text="backend unavailable")
+
+    state.backend = ModelBackend(http_client=httpx.AsyncClient(transport=httpx.MockTransport(all_fail)))
+    ab_resp = client.post("/score", json=_base_payload())
+    assert ab_resp.status_code == 200
+    assert ab_resp.json()["abstain"] is True
+    assert "failed validation" in ab_resp.json()["reason"].lower()

@@ -1,0 +1,55 @@
+{
+  "total_examples": 432,
+  "train_examples": 361,
+  "val_examples": 71,
+  "unique_ideas": 132,
+  "train_idea_count": 106,
+  "val_idea_count": 26,
+  "val_idea_share": 0.197,
+  "train_val_idea_overlap_count": 0,
+  "eval_set_idea_overlap_count": 0,
+  "hand_checked_count": 72,
+  "hand_checked_unique_cards_cited": 70,
+  "dimensions_covered": [
+    "competition",
+    "demand_pain",
+    "differentiation",
+    "feasibility",
+    "learning",
+    "risk"
+  ],
+  "dimension_counts": {
+    "competition": 72,
+    "demand_pain": 72,
+    "differentiation": 72,
+    "feasibility": 72,
+    "learning": 72,
+    "risk": 72
+  },
+  "score_levels_covered": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "score_level_counts": {
+    "0": 46,
+    "1": 55,
+    "2": 61,
+    "3": 82,
+    "4": 126,
+    "5": 62
+  },
+  "dimension_score_cells_covered": 36,
+  "rubric_versions_used": [
+    "competition@v1",
+    "demand_pain@v3",
+    "differentiation@v1",
+    "feasibility@v3",
+    "learning@v3",
+    "risk@v3"
+  ],
+  "notes": "All 6 dimensions load from official YAML files in rubrics/*.yaml. 72 hand_checked=True examples are rubric-anchored calibration items authored/verified by Member B; live GPU QLoRA training remains to be run on Colab/Kaggle T4 GPU."
+}
