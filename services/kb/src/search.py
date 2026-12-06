@@ -8,7 +8,17 @@ from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from typing import Any
 
+import structlog
+
 from schemas.evidence import EvidenceItem
+
+logger = structlog.get_logger("m6-kb-search")
+
+_DEFAULT_MIN_SCORES: dict[str, float] = {
+    "hybrid": 0.05,
+    "vector": 0.15,
+    "keyword": 0.01,
+}
 from services.kb.src.embeddings import embed_text, tokenize
 from services.kb.src.vector_store import VectorStore
 
@@ -188,15 +198,21 @@ class HybridRetriever:
         date_to: date | None = None,
         mode: str = "hybrid",
         rerank: bool = True,
+        min_score: float | None = None,
     ) -> tuple[list[EvidenceItem], list[float]]:
         """Run hybrid (BM25 + vector + RRF + rerank), vector-only, or keyword-only search."""
         query_tokens = tokenize(query)
+        if not query_tokens and mode in ("hybrid", "keyword"):
+            logger.info("search_rejected", reason="no_query_tokens", query=query, mode=mode)
+            return [], []
+
         filtered = [
             c
             for c in self._chunks.values()
             if self._matches_filters(c, source, niche, date_from, date_to)
         ]
         if not filtered:
+            logger.info("search_rejected", reason="no_filtered_chunks", query=query, mode=mode)
             return [], []
 
         bm25_map = self._bm25_scores(query_tokens, filtered) if mode in ("hybrid", "keyword") else {}
@@ -214,7 +230,7 @@ class HybridRetriever:
                 niche=niche,
             )
             valid_ids = {c.chunk_id for c in filtered}
-            filtered_hits = [h for h in vhits if h.chunk_id in valid_ids]
+            filtered_hits = [h for h in vhits if h.chunk_id in valid_ids and h.score >= 0.15]
             for idx, h in enumerate(filtered_hits):
                 vec_rank[h.chunk_id] = idx + 1
                 vec_sim[h.chunk_id] = max(0.0, h.score)
@@ -224,8 +240,8 @@ class HybridRetriever:
         scored: list[tuple[str, float]] = []
         candidate_ids = set(bm25_rank) | set(vec_rank)
         if not candidate_ids:
-            # Fallback to all filtered if query had no indexed tokens
-            candidate_ids = {c.chunk_id for c in filtered[:top_k]}
+            logger.info("search_rejected", reason="no_candidates", query=query, mode=mode)
+            return [], []
 
         for cid in candidate_ids:
             chunk = self._chunks[cid]
@@ -253,6 +269,30 @@ class HybridRetriever:
                     score = rrf * 18.0
             scored.append((cid, score))
 
+        effective_min = _DEFAULT_MIN_SCORES.get(mode, 0.05) if min_score is None else min_score
+        above_threshold = [(cid, sc) for cid, sc in scored if sc >= effective_min]
+        rejected_count = len(scored) - len(above_threshold)
+        if rejected_count > 0:
+            logger.debug(
+                "search_candidates_filtered",
+                reason="below_min_score",
+                query=query,
+                mode=mode,
+                min_score=effective_min,
+                rejected_count=rejected_count,
+                kept_count=len(above_threshold),
+            )
+        if not above_threshold:
+            logger.info(
+                "search_rejected",
+                reason="all_below_min_score",
+                query=query,
+                mode=mode,
+                min_score=effective_min,
+            )
+            return [], []
+
+        scored = above_threshold
         scored.sort(key=lambda x: x[1], reverse=True)
 
         # Deduplicate by card_id in top_k? Keep best chunk per card first, then remaining if needed

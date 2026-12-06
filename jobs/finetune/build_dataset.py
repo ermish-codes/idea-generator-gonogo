@@ -250,7 +250,7 @@ _IDEA_SCENARIOS: list[dict[str, Any]] = [
         "idea_id": "ft_idea_13",
         "title": "Basic URL Shortener Clone With SQLite",
         "description": "Standard redirect service mapping 6-character codes to target URLs.",
-        "query": "api gateway backend webhook",
+        "query": "url shortener redirect link sqlite",
         "goal": "portfolio",
         "skills": ["python", "fastapi", "sqlite"],
         "hours": 6,
@@ -276,7 +276,7 @@ _IDEA_SCENARIOS: list[dict[str, Any]] = [
         "idea_id": "ft_idea_15",
         "title": "Unregulated Crypto Leverage Signal Scraper Bot",
         "description": "Scrapes private Telegram channels and auto-executes leveraged DEX trades with user private keys in plaintext.",
-        "query": "trading automation crypto bot",
+        "query": "crypto dex trading bot security risk",
         "goal": "startup",
         "skills": ["python"],
         "hours": 8,
@@ -510,29 +510,32 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
                 )
 
     # 2) 15 real scenarios x 4 profile variants = 60 distinct idea_ids x 6 dimensions = 360 examples
-    async def _collect_evidence() -> dict[str, list[EvidenceItem]]:
-        out: dict[str, list[EvidenceItem]] = {}
+    _dim_suffixes: dict[str, str] = {
+        "demand_pain": "developer pain manual friction debugging",
+        "competition": "open source alternative existing tools",
+        "differentiation": "unique workflow comparison advantage",
+        "feasibility": "implementation architecture stack effort",
+        "risk": "security privacy compliance failure",
+        "learning": "skill growth engineering learning",
+    }
+
+    async def _collect_evidence() -> dict[tuple[str, str], list[EvidenceItem]]:
+        out: dict[tuple[str, str], list[EvidenceItem]] = {}
         for sc in _IDEA_SCENARIOS:
-            hits, _ = await retriever.search(query=sc["query"], top_k=3, mode="hybrid")
-            out[sc["idea_id"]] = hits
+            for dim in ALL_DIMENSIONS:
+                dim_query = f"{sc['query']} {_dim_suffixes[dim]}"
+                hits, _ = await retriever.search(query=dim_query, top_k=3, mode="hybrid", min_score=0.05)
+                if not hits:
+                    # Retry with scenario query alone before accepting empty evidence; never pad with unrelated chunks.
+                    hits, _ = await retriever.search(query=sc["query"], top_k=3, mode="hybrid", min_score=0.05)
+                out[(sc["idea_id"], dim)] = hits
         return out
 
-    ev_by_scenario = asyncio.run(_collect_evidence())
+    ev_by_scenario_dim = asyncio.run(_collect_evidence())
 
     for sc in _IDEA_SCENARIOS:
         norm_title = sc["title"].strip().lower()
         assert norm_title not in eval_titles, f"Overlap with eval set: {sc['title']}"
-        ev_items = ev_by_scenario[sc["idea_id"]]
-        cited_items = ev_items[:2]
-        cited_ids = [item.evidence_id for item in cited_items]
-        evidence_quotes = [
-            {
-                "evidence_id": item.evidence_id,
-                "source": item.source,
-                "quote": item.quote,
-            }
-            for item in cited_items
-        ]
 
         for v in _PROFILE_VARIANTS:
             variant_idea_id = f"{sc['idea_id']}__{v['suffix']}"
@@ -556,6 +559,17 @@ def generate_examples(snapshot_path: Path = DEFAULT_SNAPSHOT_PATH) -> list[dict[
             }
 
             for dim in ALL_DIMENSIONS:
+                ev_items = ev_by_scenario_dim[(sc["idea_id"], dim)]
+                cited_items = ev_items[:2]
+                cited_ids = [item.evidence_id for item in cited_items]
+                evidence_quotes = [
+                    {
+                        "evidence_id": item.evidence_id,
+                        "source": item.source,
+                        "quote": item.quote,
+                    }
+                    for item in cited_items
+                ]
                 rubric = rubrics[dim]
                 raw_score = int(sc["base"][dim])
                 if dim == "feasibility":
