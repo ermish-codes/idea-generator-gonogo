@@ -179,6 +179,31 @@ async def challenge_idea(
                             ).model_dump(mode="json")
                         )
 
+            if body.evidence_ids is None and ev_pool:
+                claim_words = {
+                    w.lower()
+                    for w in body.claim_text.replace(",", " ").replace(".", " ").split()
+                    if len(w) >= 4
+                }
+                if claim_words:
+                    scored_ids: list[tuple[float, str]] = []
+                    for item in ev_pool:
+                        quote_words = {
+                            w.lower()
+                            for w in str(item.get("quote", ""))
+                            .replace(",", " ")
+                            .replace(".", " ")
+                            .split()
+                            if len(w) >= 4
+                        }
+                        if quote_words:
+                            ratio = len(claim_words & quote_words) / len(claim_words)
+                            if ratio >= 0.3:
+                                scored_ids.append((ratio, str(item["evidence_id"])))
+                    if scored_ids:
+                        scored_ids.sort(reverse=True)
+                        ev_ids = [scored_ids[0][1]]
+
     orch = _get_orchestrator(request)
     res = await orch.challenge(
         idea_id,
