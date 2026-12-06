@@ -55,28 +55,34 @@ export function HistoryPage() {
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
-                <tr
-                  key={item.id}
-                  onClick={() => navigate(`/ideas/${item.id}/verdict/${item.version}`)}
-                  className="border-b border-border-subtle hover:bg-bg-hover cursor-pointer text-sm"
-                >
-                  <td className="py-2.5 pr-4 font-medium text-text-primary">{item.title}</td>
-                  <td className="py-2.5 pr-4">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${PILL_CLASS[item.verdict]}`}
-                    >
-                      {item.verdict}
-                    </span>
-                  </td>
-                  <td className="py-2.5 pr-4 tabular-nums score text-text-primary">
-                    {item.score.toFixed(1)}
-                  </td>
-                  <td className="py-2.5 tabular-nums timestamp text-text-muted text-xs">
-                    {item.created_at}
-                  </td>
-                </tr>
-              ))}
+              {items.map((item) => {
+                const ideaId = item.idea_id ?? item.id ?? '';
+                const verdictLabel = item.latest_verdict ?? item.verdict ?? 'INSUFFICIENT_EVIDENCE';
+                const scoreVal = item.latest_score ?? item.score ?? 0;
+                const verNum = item.n_versions ?? item.version ?? 1;
+                return (
+                  <tr
+                    key={ideaId}
+                    onClick={() => navigate(`/ideas/${ideaId}/verdict/${verNum}`)}
+                    className="border-b border-border-subtle hover:bg-bg-hover cursor-pointer text-sm"
+                  >
+                    <td className="py-2.5 pr-4 font-medium text-text-primary">{item.title}</td>
+                    <td className="py-2.5 pr-4">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${PILL_CLASS[verdictLabel]}`}
+                      >
+                        {verdictLabel}
+                      </span>
+                    </td>
+                    <td className="py-2.5 pr-4 tabular-nums score text-text-primary">
+                      {scoreVal.toFixed(1)}
+                    </td>
+                    <td className="py-2.5 tabular-nums timestamp text-text-muted text-xs">
+                      {item.created_at}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>

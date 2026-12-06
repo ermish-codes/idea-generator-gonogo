@@ -4,7 +4,10 @@ from __future__ import annotations
 
 import os
 import uuid
+from datetime import date
 from typing import Annotated, Any
+
+import httpx
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel
@@ -17,7 +20,13 @@ from schemas.verdict import Verdict
 from services.gateway.src.auth.security import require_user
 from services.gateway.src.cache.redis_client import KEY_PREFIX, get_redis
 from services.gateway.src.clients.orchestrator_client import OrchestratorClient
-from services.gateway.src.db.models import Idea, IdeaVersion, VerdictRecord
+from services.gateway.src.db.models import (
+    DimensionScoreRecord,
+    Idea,
+    IdeaVersion,
+    Profile,
+    VerdictRecord,
+)
 from services.gateway.src.db.session import get_session
 
 router = APIRouter(tags=["ideas"])
@@ -71,16 +80,18 @@ class ChallengeBody(BaseModel):
     """Request body for POST /ideas/{idea_id}/challenge."""
 
     claim_text: str
-    evidence_ids: list[str]
-    evidence_pool: list[EvidenceItem]
+    evidence_ids: list[str] | None = None
+    evidence_pool: list[EvidenceItem] | None = None
 
 
 class WhatIfBody(BaseModel):
     """Request body for POST /ideas/{idea_id}/whatif."""
 
-    original_verdict: Verdict
-    change: dict[str, Any]
-    profile: StudentProfile
+    original_verdict: Verdict | None = None
+    change: dict[str, Any] | None = None
+    profile: StudentProfile | None = None
+    dimension: str | None = None
+    new_score: float | None = None
 
 
 @router.post("/ideas/{idea_id}/challenge")
@@ -89,11 +100,103 @@ async def challenge_idea(
     body: ChallengeBody,
     request: Request,
     user_id: Annotated[str, Depends(require_user)],
+    session: Annotated[AsyncSession, Depends(get_session)],
 ) -> dict[str, Any]:
-    """Proxy claim challenge to M3 -> M12 /check."""
-    _ = user_id
+    """Proxy claim challenge to M3 -> M12 /check, loading DB evidence if omitted."""
+    ev_ids = list(body.evidence_ids) if body.evidence_ids is not None else []
+    ev_pool = (
+        [e.model_dump(mode="json") for e in body.evidence_pool]
+        if body.evidence_pool is not None
+        else []
+    )
+
+    if body.evidence_ids is None or body.evidence_pool is None:
+        idea = await _get_owned_idea(idea_id, user_id, session)
+        ver_res = await session.execute(
+            select(VerdictRecord)
+            .join(IdeaVersion, VerdictRecord.version_id == IdeaVersion.id)
+            .where(IdeaVersion.idea_id == idea.id)
+            .order_by(IdeaVersion.version.desc())
+            .limit(1)
+        )
+        latest_verdict = ver_res.scalar_one_or_none()
+        if latest_verdict is not None:
+            dim_res = await session.execute(
+                select(DimensionScoreRecord).where(
+                    DimensionScoreRecord.verdict_id == latest_verdict.id
+                )
+            )
+            reasons_by_eid: dict[str, str] = {}
+            seen_ids: set[str] = set()
+            for ds in dim_res.scalars().all():
+                for eid in ds.evidence_ids:
+                    if eid and eid != "abstain" and eid not in seen_ids:
+                        seen_ids.add(eid)
+                        reasons_by_eid[eid] = ds.reason or idea.title
+                        if body.evidence_ids is None:
+                            ev_ids.append(eid)
+
+            for raw_score in latest_verdict.payload.get("scores", []):
+                if not isinstance(raw_score, dict):
+                    continue
+                for eid in raw_score.get("evidence_ids", []):
+                    if isinstance(eid, str) and eid and eid != "abstain" and eid not in seen_ids:
+                        seen_ids.add(eid)
+                        reasons_by_eid[eid] = str(raw_score.get("reason") or idea.title)
+                        if body.evidence_ids is None:
+                            ev_ids.append(eid)
+
+            if body.evidence_pool is None and ev_ids:
+                kb_quotes: dict[str, dict[str, Any]] = {}
+                kb_url = os.getenv("KB_SERVICE_URL", "").strip().rstrip("/")
+                if kb_url:
+                    try:
+                        async with httpx.AsyncClient(timeout=5.0) as kb_client:
+                            kb_resp = await kb_client.post(
+                                f"{kb_url}/search",
+                                json={"query": idea.title, "top_k": 20, "filters": {}},
+                            )
+                            if kb_resp.status_code == 200:
+                                for item in kb_resp.json().get("items", []):
+                                    if isinstance(item, dict) and item.get("evidence_id"):
+                                        kb_quotes[str(item["evidence_id"])] = item
+                    except httpx.HTTPError:
+                        pass
+
+                for eid in ev_ids:
+                    if eid in kb_quotes:
+                        ev_pool.append(kb_quotes[eid])
+                    else:
+                        card_id = eid.split("#", 1)[0]
+                        ev_pool.append(
+                            EvidenceItem(
+                                evidence_id=eid,
+                                card_id=card_id,
+                                quote=reasons_by_eid.get(eid, idea.title),
+                                source="kb",
+                                url="https://localhost/kb",
+                                retrieved_at=date.today(),
+                            ).model_dump(mode="json")
+                        )
+
     orch = _get_orchestrator(request)
-    return await orch.challenge(idea_id, body.model_dump(mode="json"))
+    res = await orch.challenge(
+        idea_id,
+        {
+            "claim_text": body.claim_text,
+            "evidence_ids": ev_ids,
+            "evidence_pool": ev_pool,
+        },
+    )
+    if "defended" not in res:
+        results_list = res.get("results") or []
+        first = results_list[0] if results_list else {}
+        res["defended"] = bool(res.get("overall_supported", False))
+        res["reason"] = str(
+            first.get("reason")
+            or f"Claim verdict: {first.get('verdict', 'NO_EVIDENCE')}"
+        )
+    return res
 
 
 @router.post("/ideas/{idea_id}/whatif")
@@ -106,6 +209,15 @@ async def whatif_idea(
 ) -> dict[str, Any]:
     """Run what-if via M3, persist new IdeaVersion + Verdict, and bust cache."""
     idea = await _get_owned_idea(idea_id, user_id, session)
+
+    change_payload = body.change
+    if change_payload is None and body.dimension is not None and body.new_score is not None:
+        change_payload = {"dimension": body.dimension, "new_score": body.new_score}
+    if change_payload is None:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail="Provide 'change' or ('dimension' and 'new_score')",
+        )
 
     ver_res = await session.execute(
         select(IdeaVersion, VerdictRecord)
@@ -120,18 +232,46 @@ async def whatif_idea(
         current_verdict = dict(latest_verdict.payload)
         base_text = latest_iv.text
         next_version_num = latest_iv.version + 1
-    else:
+    elif body.original_verdict is not None:
         current_verdict = body.original_verdict.model_dump(mode="json")
         base_text = idea.title
         next_version_num = body.original_verdict.version + 1
+    else:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No verdict found for idea",
+        )
+
+    if body.profile is not None:
+        profile_payload = body.profile.model_dump(mode="json")
+    else:
+        prof_res = await session.execute(
+            select(Profile).where(Profile.user_id == uuid.UUID(user_id))
+        )
+        prof_row = prof_res.scalar_one_or_none()
+        if prof_row is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Profile not found",
+            )
+        profile_payload = {
+            "user_id": str(prof_row.user_id),
+            "skills": list(prof_row.skills),
+            "hours_per_week": prof_row.hours_per_week,
+            "weeks_available": prof_row.weeks_available,
+            "team_size": prof_row.team_size,
+            "compute": prof_row.compute,
+            "goal": prof_row.goal,
+            "interests": list(prof_row.interests),
+        }
 
     orch = _get_orchestrator(request)
     new_verdict = await orch.whatif(
         idea_id,
         {
             "original_verdict": current_verdict,
-            "change": body.change,
-            "profile": body.profile.model_dump(mode="json"),
+            "change": change_payload,
+            "profile": profile_payload,
         },
     )
 

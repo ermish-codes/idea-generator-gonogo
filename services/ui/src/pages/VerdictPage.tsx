@@ -18,10 +18,14 @@ export function VerdictPage() {
     queryKey: ['verdict', id, version],
     queryFn: async () => {
       try {
-        const resp = await api.get<Verdict | Verdict[]>(`/ideas/${id}/versions`);
+        const resp = await api.get<
+          Verdict | Array<Verdict | { version: number; payload?: Verdict }>
+        >(`/ideas/${id}/versions`);
         if (Array.isArray(resp.data)) {
           const targetVer = Number.parseInt(version, 10);
-          return resp.data.find((v) => v.version === targetVer) ?? resp.data[0] ?? null;
+          const match = resp.data.find((v) => v.version === targetVer) ?? resp.data[0];
+          if (!match) return null;
+          return 'payload' in match && match.payload ? match.payload : (match as Verdict);
         }
         return resp.data;
       } catch (err: unknown) {

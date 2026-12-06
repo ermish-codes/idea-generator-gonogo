@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Annotated, Any
 
 import jwt
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Query, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from passlib.context import CryptContext
 
@@ -54,18 +54,9 @@ def verify_token(token: str) -> dict[str, Any]:
     return dict(decoded)
 
 
-def require_user(
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)],
-) -> str:
-    """FastAPI dependency that extracts and verifies the Bearer token, returning user_id."""
-    if credentials is None or credentials.scheme.lower() != "bearer":
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Missing authentication token",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
+def _validate_token_str(raw_token: str) -> str:
     try:
-        payload = verify_token(credentials.credentials)
+        payload = verify_token(raw_token)
     except JWTError as exc:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -81,3 +72,32 @@ def require_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user_id
+
+
+def require_user(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)],
+) -> str:
+    """FastAPI dependency that extracts and verifies the Bearer token, returning user_id."""
+    if credentials is None or credentials.scheme.lower() != "bearer":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Missing authentication token",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    return _validate_token_str(credentials.credentials)
+
+
+def require_user_or_query(
+    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(_bearer_scheme)],
+    token: Annotated[str | None, Query()] = None,
+) -> str:
+    """Verify Bearer token or ?token= query param (for browser EventSource SSE)."""
+    if credentials is not None and credentials.scheme.lower() == "bearer":
+        return _validate_token_str(credentials.credentials)
+    if token:
+        return _validate_token_str(token)
+    raise HTTPException(
+        status_code=status.HTTP_401_UNAUTHORIZED,
+        detail="Missing authentication token",
+        headers={"WWW-Authenticate": "Bearer"},
+    )

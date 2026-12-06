@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import uuid
 from typing import Any
 
 import httpx
@@ -47,71 +48,80 @@ async def _ollama_json(prompt: str, system: str) -> dict[str, Any] | None:
         return None
 
 
-def _fallback_ideas(niche: str, profile_skills: list[str]) -> list[dict[str, Any]]:
+def _discover_limits() -> tuple[int, int, int]:
+    max_ideas = max(1, int(os.getenv("DISCOVER_MAX_IDEAS", "5")))
+    max_rounds = max(1, int(os.getenv("DISCOVER_MAX_ROUNDS", "3")))
+    validate_top_n = max(1, int(os.getenv("DISCOVER_VALIDATE_TOP_N", "3")))
+    return max_ideas, max_rounds, validate_top_n
+
+
+def _fallback_ideas(niche: str, profile_skills: list[str], limit: int = 5) -> list[dict[str, Any]]:
     skill = profile_skills[0] if profile_skills else "python"
-    return [
+    templates = [
         {
-            "id": "disc_1",
+            "id": str(uuid.uuid4()),
             "title": f"Offline {niche} Grader & Export Tool",
             "problem": f"Manual workflows and slow export in {niche}",
             "customer": f"{niche} practitioners",
             "gap_evidence_query": f"slow export {niche}",
         },
         {
-            "id": "disc_2",
+            "id": str(uuid.uuid4()),
             "title": f"{niche} Local CLI Linter ({skill})",
             "problem": f"Missing deterministic checks for {niche} teams",
             "customer": f"{niche} engineers",
             "gap_evidence_query": f"missing {niche}",
         },
         {
-            "id": "disc_3",
+            "id": str(uuid.uuid4()),
             "title": f"{niche} Privacy-First Workflow Sync",
             "problem": f"Cloud lock-in and GDPR worries in {niche}",
             "customer": f"{niche} leads",
             "gap_evidence_query": f"offline {niche}",
         },
         {
-            "id": "disc_4",
+            "id": str(uuid.uuid4()),
             "title": f"{niche} Automated Digest & Reporting",
             "problem": f"Frustrating manual CSV reporting in {niche}",
             "customer": f"{niche} analysts",
             "gap_evidence_query": "slow export",
         },
         {
-            "id": "disc_5",
+            "id": str(uuid.uuid4()),
             "title": f"{niche} Template & Checklist Runner",
             "problem": f"Repeated setup errors in {niche}",
             "customer": f"{niche} students",
             "gap_evidence_query": f"need {niche}",
         },
     ]
+    return templates[:limit]
 
 
 async def _propose_ideas(
     ctx: RunContext,
     llm_fn: Any = None,
+    max_ideas: int = 5,
 ) -> list[dict[str, Any]]:
     niche = ctx.niche or (ctx.profile.interests[0] if ctx.profile.interests else "devtools")
     system = (
         'Return JSON ONLY: {"ideas": [{"title": str, "problem": str, '
-        '"customer": str, "gap_evidence_query": str}]} with exactly 5 ideas.'
+        f'"customer": str, "gap_evidence_query": str}}]}} with exactly {max_ideas} ideas.'
     )
     user = (
         f"Niche: {niche}\n"
         f"Student skills: {ctx.profile.skills}\n"
         f"Goal: {ctx.profile.goal}\n"
-        "Propose 5 concise software project ideas fitting this student profile."
+        f"Propose {max_ideas} concise software project ideas fitting this student profile."
     )
     caller = llm_fn or _ollama_json
     parsed = await caller(user, system)
     if parsed and isinstance(parsed.get("ideas"), list) and parsed["ideas"]:
         ideas: list[dict[str, Any]] = []
-        for idx, raw in enumerate(parsed["ideas"][:5], start=1):
+        for raw in parsed["ideas"][:max_ideas]:
             if isinstance(raw, dict) and raw.get("title"):
                 ideas.append(
                     {
-                        "id": f"disc_{idx}",
+                        "id": str(uuid.uuid4()),
                         "title": str(raw["title"]),
                         "problem": str(raw.get("problem", "")),
                         "customer": str(raw.get("customer", "")),
@@ -122,7 +132,7 @@ async def _propose_ideas(
                 )
         if ideas:
             return ideas
-    return _fallback_ideas(niche, ctx.profile.skills)
+    return _fallback_ideas(niche, ctx.profile.skills, limit=max_ideas)
 
 
 async def _generate_objections(
@@ -158,11 +168,12 @@ async def run_discover(
     """Execute the Discover workflow (up to 3 debate rounds + validate survivors)."""
     niche = ctx.niche or (ctx.profile.interests[0] if ctx.profile.interests else "devtools")
     ctx.niche = niche
+    max_ideas, max_rounds, validate_top_n = _discover_limits()
 
     # STEP 1: IDEATOR
     ctx.current_step = StepKind.IDEATOR
     await bus.publish(ctx.run_id, {"type": "step_started", "step": "ideator", "agent": "ideator"})
-    ideas = await _propose_ideas(ctx, llm_fn=llm_fn)
+    ideas = await _propose_ideas(ctx, llm_fn=llm_fn, max_ideas=max_ideas)
     evidence_by_idea: dict[str, list[dict[str, Any]]] = {}
     all_evidence: list[dict[str, Any]] = []
 
@@ -186,7 +197,7 @@ async def run_discover(
 
     survivors = list(ideas)
     rounds_run = 0
-    for round_num in range(1, 4):
+    for round_num in range(1, max_rounds + 1):
         rounds_run = round_num
         ctx.debate_round = round_num
 
@@ -247,9 +258,9 @@ async def run_discover(
         if len(survivors) <= 3:
             break
 
-    # Validate up to 3 survivors
+    # Validate up to top N survivors
     ranked: list[dict[str, Any]] = []
-    for idea in survivors[:3]:
+    for idea in survivors[:validate_top_n]:
         sub_ctx = RunContext(
             run_id=ctx.run_id,
             workflow=ctx.workflow,

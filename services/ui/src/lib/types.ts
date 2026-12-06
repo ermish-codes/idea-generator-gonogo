@@ -104,10 +104,14 @@ export interface AuthResponse {
 }
 
 export interface IdeaHistoryItem {
-  id: string;
+  id?: string;
+  idea_id?: string;
   title: string;
-  verdict: VerdictLabel;
-  score: number;
-  version: number;
+  verdict?: VerdictLabel;
+  latest_verdict?: VerdictLabel | null;
+  score?: number;
+  latest_score?: number | null;
+  version?: number;
+  n_versions?: number;
   created_at: string;
 }

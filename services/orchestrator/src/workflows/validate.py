@@ -92,7 +92,10 @@ async def _persist_verdict_to_db(
                 )
                 await session.flush()
 
-            idea_uuid = uuid.uuid4()
+            try:
+                idea_uuid = uuid.UUID(idea_id)
+            except ValueError:
+                idea_uuid = uuid.uuid4()
             idea_row = Idea(
                 id=idea_uuid,
                 user_id=uid,
@@ -173,7 +176,7 @@ async def run_validate(
 ) -> dict[str, Any]:
     """Execute the 8-step Validate workflow with idempotent step tracking."""
     idea_text = ctx.idea_text or ""
-    idea_id = idea_id_override or f"idea_{uuid.uuid4().hex[:8]}"
+    idea_id = idea_id_override or str(uuid.uuid4())
     profile_dict = ctx.profile.model_dump(mode="json")
 
     evidence_pool: list[dict[str, Any]] = list(preloaded_evidence or [])

@@ -201,3 +201,65 @@ def test_compare_tie_when_close(client: TestClient, sqlite_engine: Engine) -> No
     resp = client.get(f"/compare?a={id_a}&b={id_b}", headers=headers)
     assert resp.status_code == 200
     assert resp.json()["winner"] == "tie"
+
+
+@respx.mock
+def test_challenge_ui_shorthand_loads_db_evidence(
+    client: TestClient, sqlite_engine: Engine
+) -> None:
+    headers, uid = _register(client, "chal_ui@example.com")
+    idea_id = _seed_idea(sqlite_engine, uid, "Challenged Idea", [(1, 70.0, "GO")])
+
+    respx.post(f"http://localhost:8003/ideas/{idea_id}/challenge").mock(
+        return_value=httpx.Response(
+            200,
+            json={
+                "results": [{"verdict": "SUPPORTED", "reason": "Grounded in evidence."}],
+                "overall_supported": True,
+                "unknown_citations": [],
+            },
+        )
+    )
+    resp = client.post(
+        f"/ideas/{idea_id}/challenge",
+        headers=headers,
+        json={"claim_text": "Strong demand"},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["defended"] is True
+    assert "Grounded in evidence" in body["reason"]
+
+
+@respx.mock
+def test_whatif_ui_shorthand_loads_db_verdict_and_profile(
+    client: TestClient, sqlite_engine: Engine
+) -> None:
+    headers, uid = _register(client, "whatif_ui@example.com")
+    idea_id = _seed_idea(sqlite_engine, uid, "WhatIf UI Idea", [(1, 68.0, "PIVOT")])
+    client.put(
+        "/profile",
+        headers=headers,
+        json={
+            "skills": ["python"],
+            "hours_per_week": 15,
+            "weeks_available": 10,
+            "team_size": 1,
+            "compute": "laptop",
+            "goal": "portfolio",
+            "interests": ["devtools"],
+        },
+    )
+    v2 = _sample_verdict(idea_id, version=2, score=74.0, verdict="GO")
+    respx.post(f"http://localhost:8003/ideas/{idea_id}/whatif").mock(
+        return_value=httpx.Response(200, json=v2)
+    )
+
+    resp = client.post(
+        f"/ideas/{idea_id}/whatif",
+        headers=headers,
+        json={"dimension": "competition", "new_score": 3.5},
+    )
+    assert resp.status_code == 200
+    assert resp.json()["version"] == 2
+    assert resp.json()["verdict"] == "GO"
