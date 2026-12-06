@@ -198,3 +198,30 @@ def test_list_runs_filters_by_ownership(client: TestClient) -> None:
     resp = client.get("/runs", headers=headers)
     assert resp.status_code == 200
     assert [r["run_id"] for r in resp.json()["runs"]] == ["run_mine"]
+
+
+@respx.mock
+def test_sse_events_accepts_token_query_param(client: TestClient) -> None:
+    headers, _ = _auth_headers(client, "sse_q@example.com")
+    token = headers["Authorization"].split(" ", 1)[1]
+    _set_profile(client, headers)
+
+    respx.post("http://localhost:8003/validate").mock(
+        return_value=httpx.Response(202, json={"run_id": "run_sse_q"})
+    )
+    respx.get("http://localhost:8003/runs/run_sse_q/events").mock(
+        return_value=httpx.Response(
+            200,
+            content=b'event: run_completed\ndata: {"type":"run_completed"}\n\n',
+            headers={"content-type": "text/event-stream"},
+        )
+    )
+    client.post("/validate", headers=headers, json={"idea_text": "SSE Idea"})
+
+    resp = client.get(f"/runs/run_sse_q/events?token={token}")
+    assert resp.status_code == 200
+    assert "text/event-stream" in resp.headers["content-type"]
+    assert "run_completed" in resp.text
+
+    bad_resp = client.get("/runs/run_sse_q/events?token=invalid-jwt")
+    assert bad_resp.status_code == 401

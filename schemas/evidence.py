@@ -1,5 +1,7 @@
-from pydantic import BaseModel
 from datetime import date
+
+from pydantic import BaseModel
+
 
 class EvidenceItem(BaseModel):
     evidence_id: str        # "card_8f21#c2"

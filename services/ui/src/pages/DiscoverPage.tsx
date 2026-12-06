@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { api } from '../lib/api';
 import { useToast } from '../contexts/ToastContext';
@@ -12,6 +13,7 @@ export function DiscoverPage() {
   const [niche, setNiche] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [results, setResults] = useState<DiscoveredIdea[]>([]);
+  const navigate = useNavigate();
   const { addToast } = useToast();
 
   const handleSubmit = async (e: FormEvent) => {
@@ -19,9 +21,13 @@ export function DiscoverPage() {
     if (!niche.trim()) return;
     setSubmitting(true);
     try {
-      const resp = await api.post<{ ideas: DiscoveredIdea[] }>('/discover', {
+      const resp = await api.post<{ run_id?: string; ideas?: DiscoveredIdea[] }>('/discover', {
         niche: niche.trim(),
       });
+      if (resp.data.run_id) {
+        navigate(`/runs/${resp.data.run_id}`);
+        return;
+      }
       setResults(resp.data.ideas ?? []);
     } catch (err: unknown) {
       if (axios.isAxiosError(err) && err.response?.status === 501) {

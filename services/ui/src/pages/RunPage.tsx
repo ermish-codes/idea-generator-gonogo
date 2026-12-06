@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
-import type { TraceEvent } from '../lib/types';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import type { TraceEvent, Verdict, VerdictLabel } from '../lib/types';
 import { ApprovalModal, type ApprovalRequest } from '../components/ApprovalModal';
 import { useToast } from '../contexts/ToastContext';
 
@@ -9,22 +9,41 @@ interface DonePayload {
   version: number;
 }
 
+interface DiscoverSurvivor {
+  idea_id: string;
+  title: string;
+  verdict: VerdictLabel;
+  score: number;
+  verdict_payload?: Verdict;
+}
+
+const PILL_CLASS: Record<VerdictLabel, string> = {
+  GO: 'pill-go',
+  PIVOT: 'pill-pivot',
+  'NO-GO': 'pill-nogo',
+  INSUFFICIENT_EVIDENCE: 'pill-insufficient',
+};
+
 export function RunPage() {
   const { id = '' } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { addToast } = useToast();
   const [steps, setSteps] = useState<TraceEvent[]>([]);
+  const [survivors, setSurvivors] = useState<DiscoverSurvivor[] | null>(null);
   const [approvalReq, setApprovalReq] = useState<ApprovalRequest | null>(null);
 
   useEffect(() => {
     if (!id) return;
-    const es = new EventSource(`/api/runs/${id}/events`);
+    const token = localStorage.getItem('token');
+    const qs = token ? `?token=${encodeURIComponent(token)}` : '';
+    const es = new EventSource(`/api/runs/${id}/events${qs}`);
 
-    es.onmessage = (event: MessageEvent<string>) => {
+    const handlePayload = (rawData: string) => {
       try {
-        const parsed = JSON.parse(event.data) as {
+        const parsed = JSON.parse(rawData) as {
           type?: string;
           payload?: DonePayload;
+          result?: { idea_id?: string; version?: number; survivors?: DiscoverSurvivor[] };
           action?: string;
           cost?: number | string;
           reason?: string;
@@ -34,6 +53,19 @@ export function RunPage() {
           es.close();
           navigate(`/ideas/${parsed.payload.idea_id}/verdict/${parsed.payload.version}`);
           return;
+        }
+        if (parsed.type === 'run_completed' && parsed.result) {
+          es.close();
+          if (Array.isArray(parsed.result.survivors)) {
+            setSurvivors(parsed.result.survivors);
+            return;
+          }
+          if (parsed.result.idea_id) {
+            navigate(
+              `/ideas/${parsed.result.idea_id}/verdict/${parsed.result.version ?? 1}`,
+            );
+            return;
+          }
         }
         if (parsed.type === 'approval_required' && parsed.action) {
           setApprovalReq({
@@ -50,6 +82,17 @@ export function RunPage() {
         addToast('Malformed stream event received', 'warning');
       }
     };
+
+    es.onmessage = (event: MessageEvent<string>) => {
+      handlePayload(event.data);
+    };
+
+    const namedEvents = ['run_started', 'step_started', 'step_completed', 'approval_required', 'run_completed'];
+    for (const evtName of namedEvents) {
+      es.addEventListener(evtName, (event) => {
+        handlePayload((event as MessageEvent<string>).data);
+      });
+    }
 
     es.onerror = () => {
       addToast('Run event stream disconnected', 'warning');
@@ -93,6 +136,55 @@ export function RunPage() {
             </li>
           ))}
         </ul>
+      )}
+
+      {survivors && (
+        <div className="flex flex-col gap-3 pt-3 border-t border-border-subtle">
+          <h2 className="text-lg font-semibold text-text-primary">Discovered Ideas (Ranked)</h2>
+          {survivors.length === 0 ? (
+            <p className="text-sm text-text-secondary">No surviving ideas found.</p>
+          ) : (
+            <ul className="flex flex-col gap-3">
+              {survivors.map((item) => {
+                const verNum = item.verdict_payload?.version ?? 1;
+                const shortReason =
+                  item.verdict_payload?.scores?.[0]?.reason ??
+                  (item.verdict_payload?.weakest_dimension
+                    ? `Weakest dimension: ${item.verdict_payload.weakest_dimension}`
+                    : `Verdict: ${item.verdict}`);
+                return (
+                  <li
+                    key={item.idea_id}
+                    className="bg-bg-elevated border border-border-subtle rounded-md p-3 flex flex-wrap items-center justify-between gap-3"
+                  >
+                    <div className="flex flex-col gap-1 max-w-xl">
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold text-text-primary">
+                          {item.title}
+                        </span>
+                        <span
+                          className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${PILL_CLASS[item.verdict]}`}
+                        >
+                          {item.verdict}
+                        </span>
+                        <span className="text-xs tabular-nums score text-text-primary">
+                          {item.score.toFixed(1)}
+                        </span>
+                      </div>
+                      <p className="text-xs text-text-secondary">{shortReason}</p>
+                    </div>
+                    <Link
+                      to={`/ideas/${item.idea_id}/verdict/${verNum}`}
+                      className="btn btn-primary text-xs"
+                    >
+                      View Verdict
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </div>
       )}
 
       <ApprovalModal

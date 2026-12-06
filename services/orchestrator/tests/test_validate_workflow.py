@@ -125,3 +125,15 @@ async def test_validate_scorer_abstain_still_completes(
     res = await run_validate(ctx, fake_clients, EventBus())
     assert res["data_quality"] == "low"
     assert len(res["scores"]) == 6
+
+
+@pytest.mark.asyncio
+async def test_validate_generates_valid_uuid_idea_id(
+    fake_clients: Any, sample_profile: StudentProfile
+) -> None:
+    import uuid
+
+    ctx = RunContext("run_uuid", WorkflowKind.VALIDATE, sample_profile, idea_text="UUID check")
+    res = await run_validate(ctx, fake_clients, EventBus())
+    parsed = uuid.UUID(str(res["idea_id"]))
+    assert str(parsed) == str(res["idea_id"])

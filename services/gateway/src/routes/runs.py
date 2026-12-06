@@ -16,7 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from schemas.profile import StudentProfile
-from services.gateway.src.auth.security import require_user
+from services.gateway.src.auth.security import require_user, require_user_or_query
 from services.gateway.src.cache.redis_client import get_redis
 from services.gateway.src.clients.orchestrator_client import OrchestratorClient
 from services.gateway.src.db.models import Profile
@@ -47,7 +47,9 @@ async def _resolve_profile(
     session: AsyncSession,
 ) -> dict[str, Any]:
     if provided is not None:
-        return provided.model_dump(mode="json")
+        data = provided.model_dump(mode="json")
+        data["user_id"] = user_id
+        return data
 
     uid = uuid.UUID(user_id)
     res = await session.execute(select(Profile).where(Profile.user_id == uid))
@@ -167,7 +169,7 @@ async def get_run(
 async def stream_run_events(
     run_id: str,
     request: Request,
-    user_id: Annotated[str, Depends(require_user)],
+    user_id: Annotated[str, Depends(require_user_or_query)],
 ) -> StreamingResponse:
     """Pass through SSE events from M3 Orchestrator without buffering."""
     await _verify_run_owner(run_id, user_id)
