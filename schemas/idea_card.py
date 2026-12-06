@@ -1,6 +1,8 @@
-from pydantic import BaseModel, HttpUrl
 from datetime import date
-from typing import Literal, Optional
+from typing import Literal
+
+from pydantic import BaseModel
+
 
 class IdeaCard(BaseModel):
     id: str                          # "card_8f21"
@@ -10,9 +12,9 @@ class IdeaCard(BaseModel):
     customer: str
     niche_tags: list[str]
     stage: Literal["launched", "seed", "unknown"] = "unknown"
-    funding_usd: Optional[int] = None
+    funding_usd: int | None = None
     source: str
     url: str
-    published_at: Optional[date] = None
+    published_at: date | None = None
     fetched_at: date
     text: str

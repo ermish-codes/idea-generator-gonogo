@@ -8,7 +8,6 @@ from datetime import date
 from typing import Annotated, Any
 
 import httpx
-
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from pydantic import BaseModel
 from sqlalchemy import select

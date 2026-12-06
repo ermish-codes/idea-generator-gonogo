@@ -24,7 +24,7 @@ def _register(client: TestClient, email: str) -> tuple[dict[str, str], uuid.UUID
 
 def _verdict_payload(idea_id: str, version: int, score: float, verdict: str = "GO") -> dict[str, Any]:
     return {
-        "idea_id": idea_id,
+        "idea_id": str(idea_id),
         "version": version,
         "run_id": "run_1",
         "verdict": verdict,
@@ -83,6 +83,46 @@ def _seed_idea(
         s.commit()
     return idea_id
 
+def _sample_verdict(
+    idea_id: str,
+    version: int = 1,
+    score: float = 70.0,
+    verdict: str = "GO",
+) -> dict:
+    """Minimal Verdict-shaped dict for respx mocks in whatif/proxy tests."""
+    return {
+        "idea_id": str(idea_id),
+        "version": version,
+        "run_id": f"run_test_{version}",
+        "verdict": verdict,
+        "stability": "STABLE",
+        "score": score,
+        "confidence": 0.75,
+        "gates": {
+            "evidence": "pass",
+            "feasibility": "pass",
+            "risk": "pass",
+            "duplicate": "pass",
+        },
+        "weights": {
+            "demand_pain": 15,
+            "competition": 15,
+            "differentiation": 15,
+            "feasibility": 25,
+            "risk": 10,
+            "learning": 20,
+        },
+        "thresholds": {"T_go": 70, "T_no": 50, "floor": 1.5},
+        "scores": [],
+        "weakest_dimension": None,
+        "what_would_make_go": [],
+        "sensitivity": {"runs": 14, "flipped": 0},
+        "versions": {
+            "engine": "m11@v1",
+            "rubrics": "r5",
+            "profile_weights": "w2",
+        },
+    }
 
 @respx.mock
 def test_challenge_proxies_to_m3(client: TestClient) -> None:

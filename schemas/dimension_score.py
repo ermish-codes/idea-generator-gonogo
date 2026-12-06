@@ -1,5 +1,6 @@
-from pydantic import BaseModel, Field
 from typing import Literal
+
+from pydantic import BaseModel, Field
 
 Dimension = Literal[
     "demand_pain", "competition", "differentiation",
@@ -16,6 +17,6 @@ class DimensionScore(BaseModel):
     rubric_version: str
     model: str
 
-    def model_post_init(self, __context):
+    def model_post_init(self, __context, /):
         if not self.evidence_ids:
             raise ValueError("scorer must abstain (no evidence_ids)")
